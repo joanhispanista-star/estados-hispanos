@@ -1,0 +1,66 @@
+# =========================================================================
+#  EL ROBOT DE LAS NOTICIAS
+# =========================================================================
+#  QUÉ HACE
+#  Cada tres horas lee los RSS de los medios, pasa el filtro hispanista y
+#  deja la instantánea en la rama «noticias» de este repositorio, en un solo
+#  archivo: noticias.json. La página de Noticias la lee de ahí.
+#
+#  POR QUÉ EN UNA RAMA APARTE Y NO EN main
+#  Porque main se publica a mano desde un computador, con un push normal. Si
+#  el robot escribiera en main, ese push sería rechazado y publicar dejaría
+#  de funcionar. En su rama no estorba a nadie: tiene siempre un único
+#  commit, que se pisa en cada pasada.
+#
+#  POR QUÉ TAMBIÉN AL PUBLICAR (on: push)
+#  Para que, recién publicado el sitio, la instantánea se rehaga con las
+#  reglas del filtro que acaban de subir, sin esperar tres horas.
+#
+#  SI DEJA DE CORRER
+#  GitHub apaga los robots programados de un repositorio que pasa 60 días
+#  sin actividad. Se reactiva desde la pestaña Actions, o publicando.
+#  La página no se rompe: usa la copia que viaja con el sitio y dice de
+#  cuándo es.
+# =========================================================================
+name: Noticias
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: false
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recoger los titulares
+        run: |
+          node --version
+          node herramientas/noticias/recoger.js \
+            --previa "https://raw.githubusercontent.com/${{ github.repository }}/noticias/noticias.json" \
+            --json _salida/noticias.json
+
+      - name: Dejar la instantánea en la rama «noticias»
+        run: |
+          cd _salida
+          printf '%s\n' 'Instantánea de las noticias de Los Estados Hispanos.' \
+            'La escribe un robot cada tres horas (.github/workflows/noticias.yml en main).' \
+            'No se edita a mano: esta rama tiene un solo commit y se pisa en cada pasada.' > LEEME.txt
+          git init -q -b noticias
+          git config user.name "robot-de-noticias"
+          git config user.email "robot-de-noticias@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Noticias: instantánea automática"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" noticias

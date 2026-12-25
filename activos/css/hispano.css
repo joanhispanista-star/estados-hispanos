@@ -1,0 +1,1418 @@
+/* =========================================================================
+   LOS ESTADOS HISPANOS — sistema de diseño de la plataforma pública
+   =========================================================================
+
+   POR QUÉ ESTE ARCHIVO EXISTE
+   Son más de veinte páginas: si cada una trae su propio CSS, en la tercera ya
+   hay tres botones distintos. Todo lo compartido vive aquí y solo aquí.
+
+   POR QUÉ AZUL, BLANCO Y ROJO
+   Son los colores de la bandera del movimiento, y los de Estados Unidos, su
+   aliado. El azul y el rojo son los valores exactos de esa bandera (los mismos
+   de activos/js/bandera.js).
+
+   CÓMO SE REPARTEN: POR FRANJAS, COMO EN UNA BANDERA
+   La página es blanca, con la letra en el azul de la bandera. Encima van
+   franjas enteras de color, y cada color dice una cosa:
+     .eh-noche  azul de noche: lo que se mira (la bandera, el globo, la película)
+     .eh-rojo   rojo: lo que se hace (inscribirse). Una por página, no más.
+     .eh-seccion--franja  azul casi blanco: para separar, sin decir nada.
+   Un rojo que sale en todas partes deja de llamar.
+
+   CÓMO FUNCIONAN LOS TEMAS
+   Los componentes no saben en qué franja están: usan siempre los mismos
+   nombres (--texto, --panel, --linea…) y cada franja los vuelve a definir. Un
+   componente nuevo que use esos nombres sirve en las tres sin tocar nada. Un
+   color escrito a mano, no.
+
+   LAS LETRAS
+   Archivo para titulares y pantalla, Alegreya para leer largo. Las dos las
+   dibujaron tipógrafos argentinos (Omnibus-Type y Huerta Tipográfica) y son
+   libres. Archivo tiene una familia ancha: es la de los titulares y la del
+   título de la película, para que la página y la película sean de lo mismo.
+   ========================================================================= */
+
+:root{
+  /* --- los tres colores de la bandera --- */
+  --azul:#0A3161;
+  --rojo:#B31942;
+  --blanco:#ffffff;
+  --rojo2:#c4214d;        /* el rojo cuando se toca */
+  --rojo3:#8d1233;        /* el rojo cuando se aprieta */
+  --noche:#061a38;        /* el azul de la bandera, de noche */
+
+  /* --- superficies --- */
+  --bg:#ffffff;           /* fondo de la página */
+  --bg2:#eef3fa;          /* franjas alternas */
+  --panel:#ffffff;        /* tarjetas */
+  --panel2:#f3f7fc;       /* cabeza de tarjeta, hover */
+  --panel3:#ffffff;       /* campos de formulario */
+  --linea:#d2deed;        /* borde estándar */
+  --linea2:#9db6d6;       /* borde que se tiene que ver */
+
+  /* --- tinta --- */
+  --texto:#0A3161;
+  --suave:#36527c;
+  --tenue:#4f678e;
+
+  /* --- realce: lo que se señala --- */
+  --realce:#B31942;       /* marcas pequeñas, pestaña activa */
+  --realce2:#0b4a9e;      /* enlaces y cifras */
+  --realce3:#7ea3d2;      /* bordes con intención */
+  --realce-vidrio:#e8f0fa;
+
+  /* --- lo que significa algo --- */
+  --bien:#176b3c;
+  --mal:#ab1038;
+  --info:#0b4a9e;
+  --ambar:#865500;
+  --verde:var(--bien);
+
+  /* --- geometría ---
+     Esquinas casi rectas: el dibujo del aspa es de cortes a escuadra. */
+  --radio:6px;
+  --radio-s:4px;
+  --radio-g:8px;
+  --ancho:1200px;         /* ancho máximo del contenido */
+  --ancho-texto:66ch;     /* la prosa nunca pasa de aquí */
+
+  /* --- tipografía ---
+     Se cargan de Google Fonts pero TODAS tienen respaldo del sistema, porque
+     el README promete que esto funciona sin internet. */
+  --display:"Archivo","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --sans:"Archivo","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serif:"Alegreya",Georgia,"Times New Roman",serif;
+
+  --sombra-g:0 18px 50px rgba(6,26,56,.28);
+}
+
+/* --- de noche --- */
+.eh-noche,.eh-globo,.eh-mapa,.eh-pie{
+  --bg:#061a38;
+  --bg2:#0a2950;
+  --panel:#0b2a55;
+  --panel2:#0f3566;
+  --panel3:#0b2a55;
+  --linea:#1c4377;
+  --linea2:#3a68a5;
+  --texto:#ffffff;
+  --suave:#c9d8ee;
+  --tenue:#93aed3;
+  --realce:#ff9aae;
+  --realce2:#cfe1ff;
+  --realce3:#4f80c0;
+  --realce-vidrio:rgba(255,255,255,.09);
+  --bien:#86dba8;
+  --mal:#ff9aae;
+  --info:#a9ccff;
+  --ambar:#ffd07a;
+}
+
+/* --- en rojo --- */
+.eh-rojo{
+  --bg:#B31942;
+  --bg2:#a01539;
+  --panel:#a01539;
+  --panel2:#961235;
+  --panel3:#ffffff;
+  --linea:rgba(255,255,255,.32);
+  --linea2:rgba(255,255,255,.6);
+  --texto:#ffffff;
+  --suave:#ffe6ec;
+  --tenue:#ffd3dc;
+  --realce:#ffffff;
+  --realce2:#ffffff;
+  --realce3:rgba(255,255,255,.6);
+  --realce-vidrio:rgba(255,255,255,.14);
+}
+.eh-noche,.eh-rojo{background:var(--bg);color:var(--texto)}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:84px }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--texto);
+  font-family:var(--sans);
+  font-size:1.03rem;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--realce2);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--realce2);outline-offset:3px;border-radius:2px}
+::selection{background:var(--rojo);color:#fff}
+
+/* =========================================================================
+   TIPOGRAFÍA
+   ========================================================================= */
+h1,h2,h3,h4{font-family:var(--display);color:var(--texto);margin:0 0 .55em;text-wrap:balance}
+h1,h2{font-weight:800;font-stretch:118%;line-height:1.04;letter-spacing:-.018em}
+h1{font-size:clamp(2.15rem,5.4vw,3.9rem)}
+h2{font-size:clamp(1.65rem,3.7vw,2.7rem)}
+h3{font-size:clamp(1.14rem,1.9vw,1.4rem);font-weight:700;font-stretch:108%;line-height:1.2;letter-spacing:-.008em}
+h4{font-size:1.02rem;font-weight:700;line-height:1.3}
+p{margin:0 0 1.05em}
+p:last-child{margin-bottom:0}
+
+/* Una línea de contexto encima de un título, solo cuando agrega algo que el
+   título no dice. Va en frase normal: en mayúsculas separadas parecía el
+   membrete de una plantilla. */
+.eh-rotulo{font-size:.95rem;font-weight:600;color:var(--realce);margin:0 0 .5rem}
+
+.eh-plomo{font-size:clamp(1.06rem,1.5vw,1.24rem);line-height:1.5;color:var(--suave);max-width:58ch}
+.eh-prosa{max-width:var(--ancho-texto)}
+@media (min-width:980px){.eh-prosa--dos{max-width:none;columns:2;column-gap:3.4rem}.eh-prosa--dos p{break-inside:avoid}.eh-prosa--dos p:only-child{break-inside:auto}}
+.eh-prosa p{font-family:var(--serif);font-size:1.24rem;line-height:1.62;hyphens:auto}
+.eh-realce{color:var(--realce2)}
+.eh-suave{color:var(--suave)}
+.eh-tenue{color:var(--tenue);font-size:.88rem}
+.eh-centro{text-align:center}
+.eh-centro .eh-plomo{margin-left:auto;margin-right:auto}
+
+/* Cita solemne, para el manifiesto y las consignas. */
+.eh-consigna{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(1.4rem,2.7vw,2rem);line-height:1.25;
+  color:var(--texto);border-left:4px solid var(--realce);
+  padding:.1em 0 .1em .8em;margin:1.6em 0;max-width:32ch;text-wrap:balance;
+}
+
+/* =========================================================================
+   ESQUELETO
+   ========================================================================= */
+.eh-limite{width:100%;max-width:var(--ancho);margin-inline:auto;padding-inline:clamp(1.1rem,4vw,2.2rem)}
+.eh-seccion{padding-block:clamp(3.2rem,8vw,6.5rem)}
+.eh-seccion--franja{background:var(--bg2)}
+.eh-seccion--apretada{padding-block:clamp(2.2rem,5vw,3.8rem)}
+
+.eh-rejilla{display:grid;gap:1.1rem}
+.eh-rejilla--2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.eh-rejilla--3{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.eh-rejilla--4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+
+.eh-fila{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.eh-fila--fin{justify-content:flex-end}
+.eh-fila--entre{justify-content:space-between}
+.eh-fila--centro{justify-content:center}
+
+/* EL CANTO DE NUDOS
+   El borde del aspa de Borgoña: recto, y muy de vez en cuando el muñón de una
+   rama cortada. Las medidas del muñón son las de activos/js/bandera.js (base
+   101, alto 36, inclinación 37,5); la separación es mucho mayor que en la
+   bandera, porque seguidos parecían la cinta de una obra. Es de la franja de
+   ABAJO y muerde la de arriba; el color se le da con --canto. Se usa bajo la
+   portada y encima del pie: en todas partes sería un estampado. */
+.eh-canto{
+  --nudo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 38'%3E%3Cpath d='M0 0H620V2H360L397.5 38H296.5L259 2H0Z'/%3E%3C/svg%3E");
+  height:22px;margin:-22px 0 -1px;transform:scaleY(-1);background:var(--canto,var(--noche));position:relative;z-index:2;pointer-events:none;
+  -webkit-mask:var(--nudo) 50% 0/auto 100% repeat-x;mask:var(--nudo) 50% 0/auto 100% repeat-x;
+}
+
+/* =========================================================================
+   NAVEGACIÓN
+   El header lo inyecta cascaron.js en todas las páginas: si se escribe a
+   mano en dieciocho archivos, al añadir una sección se olvida en cuatro.
+   ========================================================================= */
+.eh-nav{
+  position:sticky;top:0;z-index:60;
+  background:var(--bg);
+  border-bottom:1px solid var(--linea);
+  transition:background .25s,border-color .25s;
+}
+.eh-nav__caja{display:flex;align-items:center;gap:1rem;height:64px;max-width:1420px}
+.eh-nav__marca{display:flex;align-items:center;gap:.7rem;flex-shrink:0;color:var(--texto);text-decoration:none}
+.eh-nav__marca svg{width:42px;height:28px;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.eh-nav__nombre{font-weight:800;font-stretch:112%;font-size:1.02rem;line-height:1.05;letter-spacing:-.012em;white-space:nowrap}
+.eh-nav__nombre small{display:block;font-size:.76rem;font-weight:500;font-stretch:100%;letter-spacing:0;margin-top:.16rem;opacity:.8}
+
+.eh-nav__enlaces{display:flex;gap:.1rem;margin-left:auto;align-items:center}
+.eh-nav__enlaces a:not(.eh-boton){
+  position:relative;color:var(--texto);font-size:.9rem;font-weight:500;text-decoration:none;
+  padding:.55rem .6rem;white-space:nowrap;
+}
+/* La sección en la que se está se subraya en rojo; no se mete en una cápsula. */
+.eh-nav__enlaces a:not(.eh-boton)::after{
+  content:"";position:absolute;left:.6rem;right:.6rem;bottom:.2rem;height:3px;background:var(--realce);
+  transform:scaleX(0);transform-origin:left;transition:transform .18s;
+}
+.eh-nav__enlaces a:not(.eh-boton):hover::after,.eh-nav__enlaces a.on::after{transform:none}
+.eh-nav__enlaces a.on{font-weight:700}
+.eh-nav__enlaces .eh-nav__yo::after{display:none}
+.eh-nav__enlaces .eh-boton{margin-left:.6rem}
+
+.eh-nav__hamburguesa{
+  display:none;margin-left:auto;background:none;border:1.5px solid var(--linea2);
+  color:var(--texto);height:42px;padding:0 .85rem;border-radius:var(--radio-s);
+  cursor:pointer;font:600 .92rem/1 var(--sans);
+}
+/* En la portada la barra va encima del video, sin fondo, hasta que se baja. */
+.eh-nav--sobre{margin-bottom:-65px}
+.eh-nav--sobre:not(.eh-nav--bajo){
+  --texto:#fff;--linea2:rgba(255,255,255,.65);--realce:#fff;
+  background:linear-gradient(rgba(3,12,30,.62),rgba(3,12,30,0));border-bottom-color:transparent;
+}
+
+/* El menú se pliega a 1240 px. Medido en el navegador: con once secciones la
+   fila de enlaces pide unos 850 px y la marca otros 230. */
+@media (min-width:1241px) and (max-width:1400px){
+  .eh-nav__enlaces a:not(.eh-boton){padding:.55rem .45rem;font-size:.86rem}
+  .eh-nav__enlaces a:not(.eh-boton)::after{left:.45rem;right:.45rem}
+}
+@media (max-width:1240px){
+  .eh-nav__enlaces{
+    display:none;position:absolute;top:64px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--blanco);border-bottom:3px solid var(--rojo);
+    padding:.4rem clamp(1.1rem,4vw,2.2rem) 1.1rem;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;
+    --texto:#0A3161;--realce:#B31942;--linea:#d2deed;
+    box-shadow:var(--sombra-g);
+  }
+  .eh-nav__enlaces.abierto{display:flex}
+  .eh-nav__enlaces a:not(.eh-boton){padding:.78rem 0;font-size:1.12rem;border-bottom:1px solid var(--linea)}
+  .eh-nav__enlaces a:not(.eh-boton)::after{display:none}
+  .eh-nav__enlaces a.on{color:var(--realce)}
+  .eh-nav__enlaces .eh-boton{margin:1rem 0 0}
+  .eh-nav__hamburguesa{display:block}
+}
+
+/* =========================================================================
+   BOTONES
+   ========================================================================= */
+.eh-boton{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  font-family:var(--sans);font-size:1rem;font-weight:700;line-height:1.2;
+  padding:.82rem 1.35rem;border-radius:var(--radio-s);
+  border:1.5px solid var(--linea2);background:transparent;color:var(--texto);
+  cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s;
+}
+.eh-boton:hover{background:var(--realce-vidrio);border-color:var(--texto);color:var(--texto)}
+.eh-boton[disabled],.eh-boton[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+
+/* El fuerte: rojo en lo blanco y en la noche; blanco en lo rojo. */
+.eh-boton--fuerte{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.eh-boton--fuerte:hover{background:var(--rojo3);border-color:var(--rojo3);color:#fff}
+.eh-rojo .eh-boton--fuerte{background:#fff;border-color:#fff;color:var(--rojo)}
+.eh-rojo .eh-boton--fuerte:hover{background:var(--azul);border-color:var(--azul);color:#fff}
+
+/* El que borra o quita: no se puede parecer al de inscribirse. */
+.eh-boton--rojo{border-color:var(--mal);color:var(--mal)}
+.eh-boton--rojo:hover{background:var(--mal);border-color:var(--mal);color:#fff}
+
+.eh-boton--fantasma{background:transparent}
+.eh-boton--g{padding:1.02rem 1.8rem;font-size:1.1rem}
+.eh-boton--p{padding:.5rem .85rem;font-size:.86rem}
+.eh-boton--bloque{width:100%}
+
+/* =========================================================================
+   TARJETAS
+   ========================================================================= */
+.eh-tarjeta{
+  display:block;background:var(--panel);border:1px solid var(--linea);color:var(--texto);
+  border-radius:var(--radio);padding:1.35rem;
+}
+.eh-tarjeta--enlace{text-decoration:none;transition:border-color .15s}
+.eh-tarjeta--enlace:hover{border-color:var(--texto)}
+.eh-tarjeta--fuerte{border-color:var(--realce3);border-top:4px solid var(--realce)}
+.eh-tarjeta__titulo{font-size:1.2rem;margin:0 0 .45rem;color:var(--texto)}
+.eh-tarjeta__cuerpo{color:var(--suave);font-size:1rem;margin:0}
+.eh-tarjeta__pie{margin-top:1rem;padding-top:.85rem;border-top:1px solid var(--linea);font-size:.86rem;color:var(--tenue)}
+
+/* Número romano al margen, para el manifiesto y el plan. */
+.eh-numeral{font-family:var(--display);font-stretch:118%;font-size:2.1rem;font-weight:800;color:var(--realce);line-height:1}
+
+/* =========================================================================
+   CIFRAS
+   El activo retórico del movimiento. Cada cifra OBLIGA a llevar su nota de
+   procedencia: una cifra vieja en cámara te desarma.
+   ========================================================================= */
+.eh-cifra__n{
+  display:block;font-family:var(--display);font-weight:800;font-stretch:112%;line-height:1;letter-spacing:-.02em;
+  font-size:clamp(1.9rem,4.6vw,3.1rem);color:var(--texto);
+}
+.eh-cifra__u{display:block;font-size:1rem;color:var(--texto);margin-top:.45rem;font-weight:600;line-height:1.35}
+.eh-cifra__x{display:block;font-size:.92rem;color:var(--tenue);margin-top:.3rem;line-height:1.45}
+
+/* Las cifras de la portada van en renglones, como en una cuenta: el número,
+   qué cuenta y por qué importa. */
+.eh-cuentas{display:grid;margin:0;border-top:2px solid var(--texto)}
+.eh-cuentas__fila{
+  display:grid;grid-template-columns:minmax(6.6rem,14rem) 1fr;gap:.2rem 1.6rem;align-items:baseline;
+  padding:1rem 0;border-bottom:1px solid var(--linea2);
+}
+.eh-cuentas dt{font-weight:800;font-stretch:112%;font-size:clamp(1.7rem,4vw,2.9rem);line-height:1;letter-spacing:-.02em}
+.eh-cuentas dd{margin:0;color:var(--suave)}
+.eh-cuentas dd b{display:block;color:var(--texto);font-size:1.12rem}
+/* En el teléfono la cifra va encima: al lado dejaba una columna de una palabra. */
+@media (max-width:620px){.eh-cuentas__fila{grid-template-columns:1fr;gap:.35rem}}
+
+/* =========================================================================
+   AVISOS HONESTOS
+   Regla dura del proyecto: la interfaz no promete lo que el código no cumple.
+   Cuando algo está en demostración o sin conectar se dice AQUÍ, con este
+   estilo, y no se disimula.
+   ========================================================================= */
+.eh-aviso{
+  --c:#d9a227;
+  display:flex;gap:.8rem;align-items:flex-start;
+  background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 48%,var(--bg));
+  border-left:4px solid var(--c);
+  border-radius:var(--radio-s);padding:.9rem 1.05rem;
+  font-size:.95rem;color:var(--suave);line-height:1.55;margin-block:1rem;text-align:left;
+}
+.eh-aviso__icono{display:none}
+.eh-aviso strong{color:var(--texto)}
+.eh-aviso--info{--c:#3f7fca}
+.eh-aviso--bien{--c:#2f9a5c}
+.eh-aviso--mal{--c:#d1213c}
+
+/* =========================================================================
+   LA PORTADA
+   La bandera filmada ocupa la pantalla entera. Encima, una frase, una línea y
+   un botón: lo demás espera más abajo.
+   ========================================================================= */
+.eh-portada{position:relative;display:flex;align-items:flex-end;min-height:min(100vh,1000px);min-height:min(100svh,1000px);overflow:hidden;isolation:isolate}
+.eh-portada picture img,.eh-portada__video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.eh-portada__video{transition:opacity .6s}
+/* La sombra que deja leer: sale de la esquina del texto y no toca la bandera. */
+.eh-portada::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(4,16,38,.80),rgba(4,16,38,.42) 40%,rgba(4,16,38,0) 64%),linear-gradient(0deg,rgba(4,16,38,.55),rgba(4,16,38,0) 46%);
+}
+/* Tan ancha como la navegación: el título empieza donde empieza la marca, y no
+   se monta en el asta. */
+.eh-portada__caja{max-width:1420px;padding-block:7rem clamp(2.6rem,8vh,5rem)}
+.eh-portada h1{font-size:clamp(2.7rem,7.2vw,6rem);line-height:.98;max-width:9.5ch;margin-bottom:.32em}
+.eh-portada .eh-plomo{max-width:34ch;color:#e4edfb;margin-bottom:1.7rem}
+.eh-portada__pausa{
+  position:absolute;right:clamp(1.1rem,4vw,2.2rem);bottom:clamp(1.4rem,4vh,2.4rem);
+  background:rgba(4,16,38,.55);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:var(--radio-s);
+  font:600 .84rem/1 var(--sans);padding:.6rem .8rem;cursor:pointer;
+}
+.eh-portada__pausa:hover{background:#fff;color:var(--azul)}
+@media (max-aspect-ratio:4/5){
+  .eh-portada picture img,.eh-portada__video{object-position:50% 0}
+  .eh-portada::before{background:linear-gradient(0deg,rgba(4,16,38,.96) 0%,rgba(4,16,38,.90) 34%,rgba(4,16,38,.30) 50%,rgba(4,16,38,0) 60%)}
+  .eh-portada__pausa{top:78px;bottom:auto}
+  .eh-portada h1{max-width:none}
+}
+
+/* La cabeza de las demás páginas. */
+main{min-height:62vh}
+main>.eh-seccion--apretada:last-child{padding-bottom:clamp(3.4rem,8vw,6rem)}
+.eh-frontis{padding-block:clamp(2.8rem,7vw,5.2rem) clamp(1rem,3vw,2rem)}
+.eh-frontis__caja{max-width:var(--ancho)}
+.eh-frontis h1{max-width:17ch}
+
+/* =========================================================================
+   UNA ESTRELLA POR CADA PAÍS
+   La bandera se toca: cada estrella es una nación, y al tocarla su paisaje se
+   pone en marcha al lado.
+   ========================================================================= */
+.eh-estrellas{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem);align-items:center;margin-top:2rem}
+.eh-estrellas__bandera{position:relative;touch-action:manipulation;cursor:pointer;line-height:0}
+.eh-estrellas__bandera svg{width:100%;height:auto;border-radius:3px;box-shadow:0 14px 40px rgba(6,26,56,.22)}
+.eh-estrellas__bandera path[data-k]{transition:transform .18s;transform-box:fill-box;transform-origin:center}
+.eh-estrellas__bandera path[data-k].on{transform:scale(1.42)}
+.eh-estrellas__bandera path[data-k].cerca{transform:scale(1.2)}
+/* Los botones miden lo que mide un dedo, y los de las puntas de la cruz se
+   salían 4 px de la pantalla de un teléfono: la página entera se movía de lado. */
+.eh-estrellas{overflow-x:clip;overflow-clip-margin:12px}
+.eh-estrellas__botones{position:absolute;inset:0;pointer-events:none}
+.eh-estrellas__botones button{
+  position:absolute;width:26px;height:26px;margin:-13px;padding:0;border:0;border-radius:50%;background:none;color:transparent;
+}
+.eh-estrellas__botones button:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 7px var(--azul)}
+/* El nombre va encima de la estrella señalada, dentro de la tela. */
+.eh-estrellas__rotulo{
+  position:absolute;transform:translate(var(--corre,-50%),-190%);pointer-events:none;white-space:nowrap;
+  background:#fff;color:var(--azul);font:700 clamp(.78rem,1.6vw,1rem)/1.15 var(--sans);padding:.3em .55em;border-radius:3px;
+}
+.eh-estrellas__rotulo.abajo{transform:translate(var(--corre,-50%),92%)}
+.eh-estrellas__pie{margin:.9rem 0 0;font-size:.92rem;color:var(--tenue);line-height:1.5}
+
+.eh-estampa{position:relative;overflow:hidden;border-radius:var(--radio);background:var(--noche);aspect-ratio:16/10;isolation:isolate}
+.eh-estampa img,.eh-estampa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eh-estampa video{opacity:0;transition:opacity .45s}
+.eh-estampa video.vivo{opacity:1}
+.eh-estrellas__datos{margin-top:1rem}
+.eh-estrellas__nombre{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:0 0 .25rem}
+.eh-estrellas__frase{color:var(--suave);margin:0 0 .9rem;min-height:3.1em}
+@media (max-width:860px){
+  .eh-estrellas{grid-template-columns:1fr}
+  .eh-estrellas__frase{min-height:4.7em}
+}
+
+/* =========================================================================
+   LA PELÍCULA
+   ========================================================================= */
+.eh-cine{position:relative;background:#02060f;overflow:hidden;border-radius:var(--radio);aspect-ratio:1920/804}
+.eh-cine video,.eh-cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02060f}
+.eh-cine img{object-fit:cover}
+.eh-cine__play{
+  position:absolute;left:clamp(.8rem,2.4vw,1.6rem);bottom:clamp(.8rem,2.4vw,1.6rem);
+  display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.4rem;
+  background:var(--rojo);color:#fff;border:0;border-radius:var(--radio-s);cursor:pointer;
+  font:700 clamp(1rem,1.6vw,1.15rem)/1.1 var(--sans);
+}
+.eh-cine__play svg{width:.95em;height:1.05em;fill:currentColor;flex-shrink:0}
+.eh-cine__play:hover{background:#fff;color:var(--rojo)}
+.eh-cine__nota{font-size:.9rem;color:var(--tenue);margin:.8rem 0 0}
+.eh-pelicula{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3.4rem);align-items:end;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.eh-pelicula h2{font-size:clamp(2.2rem,6.4vw,5rem);margin:0;line-height:.95}
+@media (max-width:820px){.eh-pelicula{grid-template-columns:1fr;align-items:start}}
+/* En el teléfono el cuadro es más alto que la película: el botón deja ver la
+   imagen y los subtítulos caen en la franja negra, no encima de las caras. */
+@media (max-width:640px){.eh-cine--sangra{margin-inline:-1.1rem;border-radius:0}.eh-cine{aspect-ratio:4/3}}
+
+/* =========================================================================
+   RENGLONES: listas largas donde antes había una rejilla de tarjetas iguales
+   ========================================================================= */
+.eh-renglones{list-style:none;margin:1.6rem 0 0;padding:0;border-top:2px solid var(--texto)}
+.eh-renglones>li{border-bottom:1px solid var(--linea2)}
+.eh-renglones a{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.3rem 2rem;align-items:baseline;
+  padding:1.15rem .2rem;color:var(--texto);text-decoration:none;transition:background .15s,padding .15s;
+}
+.eh-renglones a:hover{background:var(--texto);color:var(--bg);padding-inline:1rem}
+.eh-renglones b{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:800;font-stretch:112%;line-height:1.12;letter-spacing:-.01em}
+.eh-renglones span{color:var(--suave)}
+.eh-renglones a:hover span{color:inherit}
+@media (max-width:700px){.eh-renglones a{grid-template-columns:1fr}}
+
+/* Tres columnas de texto con su regla encima. */
+.eh-columnas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.8rem 2.4rem;margin-top:2rem}
+.eh-columnas>div{border-top:4px solid var(--texto);padding-top:.9rem}
+.eh-columnas h3{margin-bottom:.4rem}
+.eh-columnas p{color:var(--suave);margin:0}
+
+/* Una pregunta que se abre: la cifra que alguien va a dudar, el parecido que
+   cualquiera va a notar. */
+.eh-pregunta{margin-top:1.8rem;border-block:1px solid var(--linea2);max-width:72ch}
+.eh-pregunta summary{cursor:pointer;padding:.95rem 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.eh-pregunta summary::-webkit-details-marker{display:none}
+.eh-pregunta summary::after{content:"";flex-shrink:0;width:.6em;height:.6em;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-.15em) rotate(45deg);transition:transform .18s}
+.eh-pregunta[open] summary::after{transform:translateY(.15em) rotate(-135deg)}
+.eh-pregunta p{margin:0;padding:0 0 1.2rem;color:var(--suave)}
+
+/* DOS COLUMNAS DE LECTURA: algo que se queda quieto a la izquierda (un índice,
+   dos banderas) y el texto largo a la derecha. */
+.eh-lectura{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(1.6rem,5vw,4.6rem);align-items:start}
+.eh-lectura__lado{position:sticky;top:96px}
+.eh-lectura__lado svg.eh-bandera{display:block;width:100%;height:auto}
+.eh-lectura__lado figure{margin:0 0 1.3rem}
+.eh-lectura__lado figcaption{margin-top:.5rem;color:var(--tenue);font-size:.9rem}
+@media (max-width:860px){
+  .eh-lectura{grid-template-columns:1fr}
+  .eh-lectura__lado{position:static}
+  .eh-lectura__lado:has(>figure){display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .eh-lectura__lado figure{margin:0}
+}
+
+/* La ruta electoral: un país por renglón. */
+.eh-vias{border-top:2px solid var(--texto)}
+.eh-via{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,15rem) minmax(0,1fr);gap:.3rem 2rem;width:100%;padding:1.15rem 0;background:none;border:0;border-bottom:1px solid var(--linea2);color:var(--suave);font:inherit;text-align:left;cursor:pointer}
+.eh-via__pais{display:flex;align-items:center;gap:.8rem;color:var(--texto);font-size:1.22rem;font-stretch:112%;letter-spacing:-.01em;line-height:1.15}
+.eh-via:hover .eh-via__pais b{color:var(--realce);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.eh-via__tipo{font-size:.95rem;color:var(--tenue)}
+.eh-via__tipo b{display:block;color:var(--texto);font-weight:600}
+.eh-via__regla{line-height:1.5}
+@media (max-width:900px){.eh-via{grid-template-columns:1fr;gap:.45rem}}
+.eh-contador h3{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.eh-contador p{color:var(--suave)}
+/* Un documento largo por cláusulas: se abre la que importe. */
+.eh-clausulas{margin:2.2rem 0 2.8rem;border-top:2px solid var(--texto)}
+.eh-clausulas details{border-bottom:1px solid var(--linea2)}
+.eh-clausulas summary{display:grid;grid-template-columns:2.6rem 1fr;align-items:baseline;padding:1rem 0;cursor:pointer;font-weight:700;font-size:1.1rem;color:var(--texto);list-style:none}
+.eh-clausulas summary::-webkit-details-marker{display:none}
+.eh-clausulas summary span{font-weight:800;font-stretch:112%;color:var(--realce)}
+.eh-clausulas summary:hover{color:var(--realce)}
+.eh-clausulas details>div{padding:0 0 1.2rem 2.6rem;color:var(--suave);max-width:calc(72ch + 2.6rem)}
+.eh-lista{margin:0;padding-left:1.15rem;color:var(--suave)}
+.eh-lista li{margin-bottom:.55rem}
+.eh-lados{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2rem 3rem;margin-top:2.4rem}
+.eh-lados ul{list-style:none;margin:.8rem 0 0;padding:0;border-top:2px solid var(--texto)}
+.eh-lados li{border-bottom:1px solid var(--linea2)}
+.eh-lados summary{position:relative;display:block;padding:.95rem 2.2rem .95rem 0;cursor:pointer;font-weight:700;line-height:1.4;color:var(--texto);list-style:none}
+.eh-lados summary::-webkit-details-marker{display:none}
+.eh-lados summary::after{content:'+';position:absolute;right:.35rem;top:.75rem;font-weight:800;font-size:1.25rem;line-height:1.4;color:var(--realce)}
+.eh-lados details[open]>summary::after{content:'–'}
+.eh-lados summary:hover{color:var(--realce)}
+.eh-lados details>p:last-child{margin-bottom:1.1rem}
+.eh-lados li p{margin:.3rem 0 0;color:var(--suave)}
+.eh-lados li p.eh-tenue{color:var(--tenue)}
+.eh-cargos{list-style:none;margin:1rem 0!important;padding:0!important}
+.eh-cargos>li{padding:1rem 0 .2rem;border-top:1px solid var(--linea2)}
+
+/* Frases para compartir: la frase grande y, al lado, por dónde mandarla. */
+.eh-frases{list-style:none;margin:1.8rem 0 0;padding:0;border-top:2px solid var(--texto)}
+.eh-frases>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19rem);gap:1rem 3.4rem;align-items:center;padding:1.7rem 0;border-bottom:1px solid var(--linea2)}
+.eh-frases p{margin:0;font-size:clamp(1.25rem,2.1vw,1.62rem);font-weight:700;font-stretch:104%;line-height:1.28;letter-spacing:-.01em;color:var(--texto);max-width:36ch;text-wrap:pretty}
+.eh-frases small{display:block;margin-top:.6rem;font-size:.92rem;color:var(--tenue)}
+@media (max-width:860px){.eh-frases>li{grid-template-columns:1fr}}
+/* Lo que se puede bajar. */
+.eh-materiales{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:2rem 1.6rem;margin-top:1.8rem}
+.eh-materiales a{display:grid;grid-template-rows:auto auto 1fr auto;gap:.35rem;color:var(--suave);text-decoration:none}
+.eh-materiales__foto{position:relative;aspect-ratio:4/3;margin-bottom:.6rem;background:rgba(255,255,255,.05);overflow:hidden}
+.eh-materiales__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* La de perfil se enseña como se verá: en un círculo. */
+.eh-materiales__foto--redonda img{inset:8% auto auto 50%;width:auto;height:84%;transform:translateX(-50%);border-radius:50%}
+.eh-materiales b{font-size:1.22rem;font-weight:800;font-stretch:110%;color:var(--texto);line-height:1.15}
+.eh-materiales u{color:var(--texto);font-weight:700;text-underline-offset:.22em;margin-top:.3rem}
+.eh-materiales a:hover u{text-decoration-thickness:3px}
+/* Un guion por red: cerrado se ve para qué es; abierto, el texto entero. */
+.eh-guiones{border-top:2px solid var(--texto);margin-top:1.6rem}
+.eh-guiones details{border-bottom:1px solid var(--linea2)}
+.eh-guiones summary{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr) auto;gap:.2rem 2.2rem;align-items:baseline;padding:1.15rem 0;cursor:pointer;list-style:none}
+.eh-guiones summary::-webkit-details-marker{display:none}
+.eh-guiones summary::after{content:'+';font-weight:800;font-size:1.4rem;line-height:1;color:var(--realce)}
+.eh-guiones details[open] summary::after{content:'–'}
+.eh-guiones summary b{font-weight:800;font-stretch:112%;font-size:1.3rem;line-height:1.1;letter-spacing:-.012em}
+.eh-guiones summary:hover b{color:var(--realce)}
+.eh-guiones summary span{color:var(--suave)}
+.eh-guiones details>div{padding:0 0 1.8rem calc(15.5rem + 2.2rem)}
+.eh-guiones pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 1rem/1.6 var(--sans);color:var(--texto);background:var(--panel2);border-left:3px solid var(--rojo);padding:1.1rem 1.3rem;margin:0 0 1rem;max-width:72ch}
+.eh-guiones .eh-apartados{margin-top:1.5rem}
+@media (max-width:860px){
+  .eh-guiones summary{grid-template-columns:minmax(0,1fr) auto}
+  .eh-guiones summary span{grid-column:1;grid-row:2}
+  .eh-guiones details>div{padding-left:0}
+}
+.eh-duplas dt svg{width:21px;height:21px;vertical-align:-.2em;margin-right:.6rem}
+
+/* Lo que se enseña a quien todavía no se ha inscrito. */
+.eh-puerta{border-top:2px solid var(--texto);padding:1.6rem 0 .4rem;max-width:62ch}
+.eh-puerta h2{margin:0 0 .5rem;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.eh-puerta p{color:var(--suave);margin:0 0 1.3rem}
+
+/* LA ESCUELA. Cuánto llevas: dos cuentas con su barra. */
+.eh-avances{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2rem 2.6rem;margin:2rem 0 0}
+.eh-avances dt{display:flex;justify-content:space-between;gap:1rem;font-weight:700;color:var(--texto)}
+.eh-avances dt span{font-weight:500;color:var(--suave)}
+.eh-avances dd{margin:0;color:var(--tenue);font-size:.92rem}
+/* Una lección cerrada dice su número, su título y por qué abrirla. */
+.eh-lecciones{border-top:2px solid var(--texto)}
+.eh-lecciones>details{border-bottom:1px solid var(--linea2)}
+.eh-lecciones summary{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.25rem 0;align-items:baseline;padding:1.25rem 0;cursor:pointer;list-style:none}
+.eh-lecciones summary::-webkit-details-marker{display:none}
+.eh-lecciones summary i{font-style:normal;font-weight:800;font-stretch:112%;font-size:1.5rem;line-height:1;color:var(--realce)}
+.eh-lecciones summary b{font-weight:800;font-stretch:112%;font-size:clamp(1.15rem,2vw,1.42rem);line-height:1.12;letter-spacing:-.012em}
+.eh-lecciones summary:hover b{color:var(--realce)}
+.eh-lecciones summary small{font-size:.92rem;color:var(--tenue);white-space:nowrap;padding-left:1.2rem}
+.eh-lecciones summary span{grid-column:2;color:var(--suave);max-width:66ch}
+.eh-lecciones .hecha summary i,.eh-lecciones .hecha summary small{color:var(--bien)}
+.eh-lecciones details>div{padding:.4rem 0 2rem 3.4rem}
+.eh-lecciones__llevas{border-left:3px solid var(--rojo);padding:.1rem 0 .1rem 1.1rem;margin:1.4rem 0;max-width:62ch;font-weight:600;font-size:1.08rem;line-height:1.45;color:var(--texto)}
+.eh-lecciones__fuente{color:var(--tenue);font-size:.92rem;margin:1rem 0 0}
+@media (max-width:600px){
+  .eh-lecciones summary{grid-template-columns:2.2rem minmax(0,1fr)}
+  .eh-lecciones summary small{grid-column:2;padding:0}
+  .eh-lecciones details>div{padding-left:0}
+}
+/* El examen: la pregunta en grande y una respuesta por renglón. */
+.eh-examen{max-width:820px}
+.eh-examen__va{display:flex;justify-content:space-between;color:var(--tenue);font-size:.95rem}
+.eh-examen h3{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.16;margin:1.6rem 0 1.4rem;max-width:30ch}
+.eh-opciones{display:grid;gap:.55rem;margin:0;padding:0;list-style:none}
+.eh-opcion{display:grid;grid-template-columns:2.1rem 1fr;gap:0;align-items:baseline;width:100%;text-align:left;padding:.95rem 1.1rem;background:var(--panel);border:1.5px solid var(--linea2);border-radius:var(--radio-s);color:var(--texto);font:500 1.04rem/1.42 var(--sans);cursor:pointer}
+.eh-opcion b{font-weight:800;font-stretch:112%;color:var(--realce)}
+.eh-opcion:hover:not(:disabled){border-color:var(--texto);background:var(--panel2)}
+.eh-opcion:disabled{cursor:default}
+.eh-opcion.es-otra{color:var(--tenue)}
+.eh-opcion.es-otra b{color:inherit}
+.eh-opcion.es-bien{border-color:var(--bien);box-shadow:inset 5px 0 0 var(--bien)}
+.eh-opcion.es-mal{border-color:var(--mal);box-shadow:inset 5px 0 0 var(--mal)}
+.eh-opcion.es-bien b{color:var(--bien)}
+.eh-examen__nota{font-weight:800;font-stretch:118%;font-size:clamp(3.4rem,11vw,6.4rem);line-height:1;letter-spacing:-.03em;margin:.6rem 0 .4rem;color:var(--texto)}
+
+/* MISIONES. La etapa manda y las misiones van debajo, en renglones. */
+.eh-etapa{margin-top:3rem}
+.eh-etapa:first-child{margin-top:0}
+.eh-etapa>h2{margin-bottom:.2rem}
+.eh-etapa>p{color:var(--suave);margin:0 0 1.2rem}
+.eh-claves .eh-tenue{color:var(--tenue)}
+.eh-claves__hecha{font-weight:700;color:var(--bien)!important}
+
+/* Lo primero que hay que hacer desde el país de quien entra. */
+.eh-su-pais{display:grid;grid-template-columns:64px minmax(0,1fr);gap:1.4rem;padding:1.6rem 0 1.8rem;margin-bottom:2rem;border-block:2px solid var(--texto)}
+.eh-su-pais svg{width:64px;height:auto;margin-top:.3rem;box-shadow:0 0 0 1px var(--linea2)}
+.eh-su-pais h2{margin:0 0 .4rem;font-size:clamp(1.4rem,2.6vw,1.9rem)}
+.eh-su-pais p{color:var(--suave);max-width:72ch;margin:0 0 .8rem}
+.eh-su-pais strong{color:var(--texto)}
+@media (max-width:560px){.eh-su-pais{grid-template-columns:1fr}}
+
+/* COMUNIDAD. La ficha propia: quién eres a la izquierda, cuánto llevas a la derecha. */
+.eh-ficha{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem clamp(2rem,6vw,5rem);align-items:start}
+.eh-ficha h1{margin-bottom:.7rem;overflow-wrap:anywhere}
+.eh-ficha__donde{display:flex;align-items:center;gap:.65rem;font-size:1.15rem;margin:0 0 .9rem}
+.eh-ficha__nivel{margin:0 0 .8rem}
+.eh-ficha__honor{font-size:1.15rem;font-weight:600;margin:0 0 .5rem}
+.eh-ficha__honor b{font-weight:800;font-stretch:118%;font-size:clamp(2.8rem,6vw,4.4rem);line-height:.95;letter-spacing:-.03em;margin-right:.15em}
+.eh-ficha>div:last-child>p{color:var(--suave)}
+.eh-ficha>div:last-child strong{color:var(--texto)}
+.eh-ficha .eh-lista{margin-bottom:1rem}
+.eh-ficha__enlace{display:block;font-weight:700;margin:1.4rem 0 .4rem}
+.eh-puntos{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.95rem}
+.eh-puntos td{padding:.55rem .8rem .55rem 0;border-top:1px solid var(--linea);vertical-align:top;color:var(--suave)}
+.eh-puntos td:nth-child(n+2){white-space:nowrap}
+.eh-puntos td:last-child{text-align:right;padding-right:0;font-weight:700;color:var(--texto)}
+.eh-puntos small{display:block;color:var(--tenue)}
+@media (max-width:860px){.eh-ficha{grid-template-columns:1fr}}
+.eh-publicar{max-width:760px;margin-bottom:1.8rem}
+.eh-publicar textarea{min-height:6rem}
+.eh-vacio{color:var(--suave);font-size:1.1rem;margin:1.4rem 0;max-width:56ch}
+.eh-miembros{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 2.4rem}
+.eh-miembros li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.9rem;padding:1.15rem 0;border-top:1px solid var(--linea2)}
+.eh-miembros b{display:block;font-size:1.12rem}
+.eh-miembros li>div>span{display:flex;align-items:center;gap:.45rem;color:var(--tenue)}
+.eh-miembros p{margin:.35rem 0 0;color:var(--suave);overflow-wrap:anywhere}
+.eh-miembros small{display:block;margin-top:.4rem;font-weight:700;color:var(--realce)}
+
+/* INSCRIPCIÓN. A la izquierda, qué pasa con los datos; a la derecha, el formulario. */
+.eh-titulo-corto{font-size:clamp(1.9rem,4.4vw,2.9rem);margin-bottom:1.2rem}
+.eh-lado__titulo{font-size:1.25rem;margin:0 0 .7rem}
+.eh-lista+.eh-lado__titulo{margin-top:2.2rem}
+#ehFormaEntrar{display:grid;gap:.6rem;justify-items:start}
+.eh-forma{max-width:720px}
+.eh-ayudas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:0 1.4rem;border-top:1px solid var(--linea2)}
+.eh-ayuda{display:flex;align-items:center;gap:.65rem;min-height:44px;border-bottom:1px solid var(--linea);cursor:pointer;color:var(--suave)}
+.eh-ayuda:hover{color:var(--texto)}
+.eh-ayuda input{width:20px;height:20px;flex-shrink:0;accent-color:var(--rojo)}
+@media (max-width:860px){.eh-lectura>.eh-lectura__lado:has(#ehFormaEntrar){order:2}}
+
+/* Los pasos numerados de un país (EH.pasos). */
+.eh-pasos p,.eh-pasos li{color:var(--suave);max-width:72ch}
+.eh-pasos ol{margin:.4rem 0 1rem;padding-left:1.3rem}
+.eh-pasos li{margin-bottom:.55rem;padding-left:.25rem}
+.eh-pasos li::marker{font-weight:800;color:var(--rojo)}
+
+/* DOCUMENTOS LEGALES Y «TUS DATOS». */
+.eh-indice.eh-indice--llano a{display:block}
+.eh-prosa--ley{max-width:72ch}
+.eh-prosa--ley section{scroll-margin-top:100px;margin-bottom:2.6rem}
+.eh-prosa--ley h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:.6rem}
+.eh-prosa--ley p,.eh-prosa--ley li{font-family:var(--sans);font-size:1.06rem;line-height:1.62;color:var(--suave);hyphens:manual}
+.eh-prosa--ley ul{margin:0 0 1rem;padding-left:1.15rem}
+.eh-prosa--ley ol{margin:0 0 1rem;padding-left:1.5rem}
+.eh-prosa--ley li{margin-bottom:.5rem}
+.eh-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:2.4rem 3.4rem;align-items:start}
+.eh-dos h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:0}
+.eh-puntos--izq td:nth-child(n+2){white-space:normal;text-align:left;overflow-wrap:anywhere}
+
+/* LA PELÍCULA. Lo que manda es el avance: el título se pega a él y todo lo
+   demás de la página es papel blanco con letra. */
+.eh-estreno{padding:clamp(2rem,5vw,3.6rem) 0 clamp(2.4rem,5vw,4rem)}
+.eh-estreno h1{font-size:clamp(3rem,11vw,9rem);line-height:.86;letter-spacing:-.03em;margin:0 0 .5rem -.04em}
+.eh-estreno .eh-plomo{margin:0 0 clamp(1.4rem,3vw,2.2rem);max-width:none}
+.eh-cine--ancho{max-width:1500px;margin-inline:auto;border-radius:0}
+.eh-juramento{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(2.4rem,6vw,5rem);align-items:start}
+.eh-juramento blockquote{margin:1.2rem 0 0;padding:0;border:0;font-family:var(--serif);font-size:clamp(1.55rem,3.1vw,2.35rem);line-height:1.2;color:var(--texto)}
+.eh-juramento blockquote p{margin:0;padding:.7rem 0;border-top:1px solid var(--linea2);text-wrap:balance}
+.eh-papeleta{background:var(--bg);border:1px solid var(--linea2);padding:clamp(1.3rem,3vw,2.2rem);box-shadow:0 18px 44px -26px rgba(6,26,56,.5)}
+.eh-papeleta h3{margin:0 0 1rem;padding-bottom:.8rem;border-bottom:2px solid var(--texto)}
+.eh-papeleta__pregunta{font-family:var(--serif);font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.34;color:var(--texto);margin:0 0 1.4rem;text-wrap:pretty}
+.eh-papeleta__opciones{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.eh-papeleta__opciones button{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;background:var(--bg);border:1px solid var(--texto);border-radius:0;font:800 1.15rem/1 var(--sans);font-stretch:112%;color:var(--texto);cursor:pointer}
+.eh-papeleta__opciones button::before{content:"";width:1.5rem;height:1.5rem;border:2px solid var(--texto);flex:none}
+.eh-papeleta__opciones button:hover{background:var(--panel2)}
+.eh-papeleta__opciones [aria-pressed=true]::before{background:
+  linear-gradient(45deg,transparent 43%,var(--rojo) 43% 57%,transparent 57%),
+  linear-gradient(-45deg,transparent 43%,var(--rojo) 43% 57%,transparent 57%)}
+.eh-papeleta__dice{margin:1rem 0 0;font-size:.95rem;color:var(--suave);min-height:3em}
+.eh-aliados{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:2rem 1.2rem}
+.eh-aliado{position:relative;display:grid;align-content:start;line-height:1.35}
+.eh-aliado .eh-estampa{margin-bottom:.7rem;border-radius:var(--radio-s)}
+.eh-aliado b{font-weight:800;font-stretch:108%;font-size:1.08rem;color:var(--texto)}
+.eh-aliado span{color:var(--suave);font-size:.98rem}
+.eh-aliado a{color:var(--tenue);font-size:.92rem;justify-self:start;margin-top:.15rem}
+.eh-aliado a:hover{color:var(--texto)}
+@media (max-width:560px){.eh-aliados{grid-template-columns:1fr 1fr;gap:1.5rem .9rem}}
+
+/* La Sala: la medalla a la izquierda y la persona a la derecha. */
+.eh-medalla{display:block;flex-shrink:0}
+.eh-honrados{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 2.2rem;border-top:2px solid var(--texto)}
+.eh-honrado{display:grid;grid-template-columns:62px 1fr;gap:1.1rem;align-items:start;width:100%;padding:1.3rem .4rem 1.3rem 0;background:none;border:0;border-bottom:1px solid var(--linea2);color:var(--suave);font:inherit;text-align:left;cursor:pointer}
+.eh-honrado__nombre{display:block;font-weight:800;font-stretch:112%;font-size:1.28rem;line-height:1.15;letter-spacing:-.01em;color:var(--texto)}
+.eh-honrado:hover .eh-honrado__nombre{color:var(--realce);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.eh-honrado__anos{display:block;margin-top:.15rem;color:var(--tenue);font-size:.95rem}
+.eh-honrado__oficio{display:block;margin:.4rem 0 .5rem;line-height:1.45}
+.eh-honrado__lugar{display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;color:var(--tenue)}
+.eh-medallas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:2.4rem 3rem}
+.eh-medallas>div{display:grid;grid-template-columns:92px 1fr;gap:1.4rem;align-items:start}
+.eh-medallas h3{margin:.3rem 0 .4rem}
+.eh-medallas p{margin:0;color:var(--suave)}
+@media (max-width:560px){.eh-medallas>div{grid-template-columns:64px 1fr;gap:1rem}.eh-medallas .eh-medalla{width:64px;height:80px}}
+
+/* Cada parte del manifiesto. */
+.eh-parte{padding-bottom:clamp(2.6rem,6vw,4.4rem)}
+.eh-parte h2{max-width:22ch}
+.eh-parte__n{color:var(--realce);margin-right:.35em}
+
+/* RENGLONES CON SU CLAVE: el año, la cifra o el nombre a la izquierda, y lo que
+   hay que decir a la derecha. Para lo que antes iba en una pila de tarjetas. */
+.eh-claves{list-style:none;margin:0;padding:0;border-top:2px solid var(--texto)}
+.eh-claves>li{display:grid;grid-template-columns:minmax(0,15.5rem) minmax(0,1fr);gap:.35rem 2.2rem;padding:1.5rem 0;border-bottom:1px solid var(--linea2)}
+.eh-claves__clave{font-weight:800;font-stretch:112%;font-size:clamp(1.3rem,2.3vw,1.8rem);line-height:1.08;letter-spacing:-.012em;color:var(--texto);text-wrap:balance}
+.eh-claves__clave small{display:block;margin-top:.35rem;font-size:.95rem;font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1.35;color:var(--tenue)}
+.eh-claves h3{margin:0 0 .4rem}
+.eh-claves p{margin:0 0 .7rem;color:var(--suave);max-width:72ch;text-wrap:pretty}
+.eh-claves p:last-child{margin-bottom:0}
+.eh-claves__fuente{font-size:.88rem;color:var(--tenue)!important}
+/* A la que se llega con un enlace directo. */
+.eh-claves>li.eh-claves__aqui{box-shadow:inset 4px 0 0 var(--rojo);padding-left:1.3rem}
+@media (max-width:760px){.eh-claves>li{grid-template-columns:1fr}}
+/* Dentro de un renglón: apartados con su nombre. */
+.eh-apartados{margin:0}
+.eh-apartados dt{font-weight:700;color:var(--texto);margin:0 0 .2rem}
+.eh-apartados dd{margin:0 0 1.15rem;color:var(--suave);max-width:72ch}
+.eh-apartados ol,.eh-apartados ul{margin:.2rem 0 0;padding-left:1.25rem}
+.eh-apartados li{margin-bottom:.45rem}
+/* Las dos partes de un pleito, del mismo tamaño y a la misma altura. */
+.eh-partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;margin:0 0 1.3rem;border:1px solid var(--linea2);border-radius:var(--radio-s);background:var(--panel)}
+.eh-partes>div{padding:1.1rem 1.25rem}
+.eh-partes>div+div{box-shadow:-1px -1px 0 var(--linea2)}
+.eh-partes h4{margin:0 0 .4rem;font-size:1rem}
+.eh-partes p{margin:0}
+/* Lo que se abre: qué se hace, cómo se pierde, con qué criterio. */
+.eh-abre{margin:.4rem 0 0}
+.eh-abre>summary{cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;min-height:40px;font-weight:700;color:var(--realce);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;list-style:none}
+.eh-abre>summary::-webkit-details-marker{display:none}
+.eh-abre>summary::before{content:'+';font-weight:800;font-size:1.15em;line-height:1;text-decoration:none;display:inline-block;width:.8em}
+.eh-abre[open]>summary::before{content:'–'}
+.eh-abre>:not(summary){color:var(--suave);max-width:72ch}
+.eh-abre ul,.eh-abre ol{margin:.6rem 0 .8rem;padding-left:1.25rem}
+.eh-abre--ancho>:not(summary){max-width:none}
+.eh-abre--ancho .eh-partes{margin-top:.8rem}
+.eh-abre li{margin-bottom:.5rem}
+/* Una lista larga de compromisos, en dos columnas. */
+.eh-compromisos{list-style:none;margin:1.6rem 0 0;padding:0;columns:2 340px;column-gap:3rem}
+.eh-compromisos li{break-inside:avoid;padding:.95rem 0;border-top:1px solid var(--linea2);color:var(--suave)}
+.eh-compromisos b{display:block;color:var(--texto);margin-bottom:.15rem}
+
+/* El índice que acompaña a un texto largo. */
+.eh-indice{list-style:none;margin:0;padding:0;border-top:2px solid var(--texto)}
+.eh-indice a{display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem;padding:.6rem 0;border-bottom:1px solid var(--linea2);color:var(--suave);text-decoration:none;line-height:1.35}
+.eh-indice a b{font-weight:800;font-stretch:112%;color:var(--tenue)}
+.eh-indice a:hover{color:var(--texto)}
+.eh-indice a.on{color:var(--texto);font-weight:700;box-shadow:inset 0 -2px 0 var(--rojo)}
+.eh-indice a.on b{color:var(--realce)}
+@media (max-width:860px){.eh-indice{columns:1}}
+
+/* A dos columnas, para listas de nombres. */
+.eh-duplas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 2.6rem;margin:0}
+.eh-duplas>div{padding:1.15rem 0;border-top:1px solid var(--linea2)}
+.eh-duplas dt{font-weight:700;font-stretch:108%;font-size:1.18rem;color:var(--texto)}
+.eh-duplas dt small{display:block;font-size:.92rem;font-weight:500;font-stretch:100%;line-height:1.4;color:var(--tenue)}
+.eh-duplas dd{margin:.25rem 0 0;color:var(--suave)}
+
+/* Los nombres de las ciudades, de corrido y en grande: leídos en voz alta son
+   el argumento. */
+.eh-ciudades{font-weight:700;font-stretch:112%;font-size:clamp(1.5rem,3.6vw,2.9rem);line-height:1.16;letter-spacing:-.015em;color:var(--realce2);margin:1.4rem 0 0}
+
+/* Una lámina: el paisaje de lado a lado y el texto encima. */
+.eh-lamina{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:min(82vh,760px);padding-block:clamp(3rem,9vw,7rem) clamp(2rem,5vw,3.6rem)}
+.eh-lamina>.eh-estampa{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;border-radius:0}
+.eh-lamina>.eh-estampa img,.eh-lamina>.eh-estampa video{object-position:0 40%}
+.eh-lamina::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(4,16,38,.90),rgba(4,16,38,.78) 38%,rgba(4,16,38,0) 68%)}
+/* El texto, en una sola columna a la derecha: el paisaje y la bandera se quedan
+   con el resto. */
+.eh-lamina__texto{width:min(100%,29rem);margin-left:auto}
+@media (max-width:760px){
+  .eh-lamina>.eh-estampa{bottom:38%}
+  .eh-lamina>.eh-estampa img,.eh-lamina>.eh-estampa video{object-position:12% 0}
+  .eh-lamina::before{background:linear-gradient(0deg,rgba(6,26,56,1) 40%,rgba(6,26,56,0) 66%)}
+}
+
+/* =========================================================================
+   EL MAPAMUNDI PLANO
+   Lo dibuja mapa.js. Es el respaldo del globo: sale donde el navegador no
+   tiene lienzo. Sin librería de mapas, porque el README promete que esto abre
+   sin internet y sin instalar nada.
+   ========================================================================= */
+.eh-mapa{position:relative;background:var(--bg2);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;color:var(--texto)}
+.eh-mapa svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.eh-mapa__tierra{fill:#1d4378;stroke:#3a68a5;stroke-width:.7;stroke-linejoin:round}
+.eh-mapa__rejilla{stroke:rgba(169,204,255,.08);stroke-width:.5;fill:none}
+.eh-mapa__lazo{stroke:rgba(255,255,255,.22);stroke-width:.7;fill:none}
+.eh-mapa__nodo{cursor:pointer;transition:opacity .15s}
+.eh-mapa__nodo circle.punto{fill:#fff;stroke:#061a38;stroke-width:1;transition:fill .15s,r .15s}
+.eh-mapa__nodo circle.halo{fill:rgba(255,255,255,.18);transition:fill .18s,r .18s}
+.eh-mapa__nodo:hover circle.halo,.eh-mapa__nodo.on circle.halo{fill:rgba(255,255,255,.36)}
+.eh-mapa__nodo.disputado circle.punto{fill:#ffab4a}
+.eh-mapa__nodo.disputado circle.halo{fill:rgba(255,171,74,.24)}
+/* Puerto Rico no puede salir del mismo color que un Estado soberano: el mapa
+   estaría afirmando algo que la ficha niega dos líneas más abajo. */
+.eh-mapa__nodo.territorio circle.punto{fill:#f2abba}
+.eh-mapa__nodo.territorio circle.halo{fill:rgba(242,171,186,.24)}
+.eh-mapa__nodo.herencia circle.punto,.eh-mapa__nodo.diaspora circle.punto{fill:#8fc0ff}
+.eh-mapa__nodo.herencia circle.halo,.eh-mapa__nodo.diaspora circle.halo{fill:rgba(143,192,255,.24)}
+.eh-mapa__etiqueta{font-family:var(--sans);font-size:5.4px;font-weight:600;fill:var(--suave);pointer-events:none;paint-order:stroke;stroke:#061a38;stroke-width:1.6px;stroke-linejoin:round}
+.eh-mapa__leyenda{display:flex;gap:.5rem 1.1rem;flex-wrap:wrap;justify-content:center;padding:.85rem;border-top:1px solid var(--linea);font-size:.82rem;color:var(--suave)}
+.eh-mapa__leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.eh-mapa__punto{width:9px;height:9px;border-radius:50%;display:inline-block}
+/* La muestra del mar no es un punto: es una franja con su canto de puntos,
+   que es justo lo que hay que reconocer en el mapa. */
+.eh-mapa__punto--mar{width:22px;height:9px;border-radius:2px;background:rgba(120,180,255,.30);border-right:1px dashed rgba(170,212,255,.95)}
+/* Las muestras de las líneas: un trazo, no un punto, con el mismo estilo que
+   en el mapa. Es lo único que permite leer qué significa cada raya. */
+.eh-mapa__punto--linea-tratado,.eh-mapa__punto--linea-tribunal,.eh-mapa__punto--linea-disputa{width:22px;height:0;border-radius:0;background:none;vertical-align:middle}
+.eh-mapa__punto--linea-tratado{border-top:1.5px solid rgba(180,215,255,.85)}
+.eh-mapa__punto--linea-tribunal{border-top:2.5px solid #fff}
+.eh-mapa__punto--linea-disputa{border-top:2px dashed #ffab4a}
+.eh-mapa__punto--mar-disputa{width:22px;height:9px;border-radius:2px;background:rgba(255,150,40,.40);border-right:1px dashed #ffab4a}
+/* La disputa es un rombo, en el mapa y en la leyenda: un punto se confundiría
+   con una ciudad. */
+.eh-mapa__punto--rombo{width:8px;height:8px;border-radius:1px;transform:rotate(45deg);box-shadow:0 0 0 1px rgba(3,12,30,.85)}
+.eh-mapa__punto--rombo + .eh-mapa__punto--rombo{margin-left:-1px}
+.eh-mapa__punto--rampa{width:38px;border-radius:2px}
+.eh-mapa__punto--rayado{width:22px;height:9px;border-radius:2px;background:repeating-linear-gradient(135deg,rgba(255,190,110,.85) 0 1.5px,transparent 1.5px 5px);outline:1px dashed rgba(255,190,110,.8);outline-offset:-1px}
+
+/* La ficha que sale al tocar un punto. En el teléfono sube desde abajo.
+   Tiene techo y se desplaza por dentro: con el retrato dentro, la de Cartagena
+   se salía del mapa y el dibujo quedaba cortado. */
+.eh-mapa__ficha{
+  position:absolute;z-index:5;width:min(310px,84vw);max-height:min(74%,440px);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--panel);border:1px solid var(--linea2);border-radius:var(--radio);padding:1.05rem;box-shadow:var(--sombra-g);
+  pointer-events:auto;color:var(--texto);
+}
+.eh-mapa__ficha h4{margin:0 1.6rem .2rem 0;font-size:1.16rem;font-stretch:108%;font-weight:800}
+.eh-mapa__ficha .met{display:flex;gap:.3rem .9rem;flex-wrap:wrap;font-size:.82rem;color:var(--tenue);margin-bottom:.55rem}
+.eh-mapa__ficha p{font-size:.9rem;color:var(--suave);margin:0 0 .7rem}
+.eh-mapa__cerrar{position:absolute;top:.4rem;right:.5rem;background:none;border:0;color:var(--texto);font-size:1.5rem;cursor:pointer;line-height:1;padding:.2rem .4rem}
+.eh-mapa__cerrar.sobre{z-index:3;background:rgba(4,16,38,.62);color:#fff;border-radius:var(--radio-s)}
+.eh-mapa__ficha--estampa > .eh-estampa{margin:-1.05rem -1.05rem .9rem;aspect-ratio:16/9;border-radius:0}
+.eh-mapa__ficha--estampa{max-height:min(86%,500px)}
+/* Con el dedo, la x mide lo que mide un dedo. */
+@media (pointer:coarse){.eh-mapa__cerrar{min-width:44px;min-height:44px;top:0;right:0;display:flex;align-items:center;justify-content:center}}
+@media (max-width:700px){.eh-mapa__ficha{position:fixed;left:50%!important;bottom:1rem;top:auto!important;transform:translateX(-50%);width:min(400px,92vw)}}
+
+/* =========================================================================
+   LAS NACIONES
+   Cada una entra por su paisaje. Quieto es una imagen; al pasar por encima o
+   al quedar en el centro de la pantalla del teléfono, se mueve.
+   ========================================================================= */
+.eh-naciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:2.2rem 1.3rem}
+.eh-nacion{display:block;align-self:start;width:100%;padding:0;background:none;border:0;color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+.eh-nacion:focus-visible{outline-offset:6px}
+.eh-nacion__nombre{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin:.75rem 0 .1rem;font-size:1.45rem;font-weight:800;font-stretch:112%;line-height:1.1;letter-spacing:-.012em}
+.eh-nacion__nombre small{flex-shrink:0;font-size:.9rem;font-weight:500;font-stretch:100%;letter-spacing:0;color:var(--tenue)}
+.eh-nacion__linea{display:block;color:var(--suave);font-size:.98rem;line-height:1.45}
+/* En el teléfono, de a dos: de a uno eran veinticuatro pantallas seguidas. */
+@media (max-width:700px){
+  .eh-naciones{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .9rem}
+  .eh-nacion__nombre{display:block;margin:.5rem 0 .1rem;font-size:1.08rem}
+  .eh-nacion__nombre small{display:block;margin-top:.15rem;font-size:.86rem}
+  .eh-nacion__linea{font-size:.88rem;line-height:1.35}
+}
+.eh-nacion:hover .eh-nacion__nombre{text-decoration:underline;text-decoration-color:var(--realce);text-decoration-thickness:4px;text-underline-offset:.16em}
+.eh-nacion__datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:0;margin:1.2rem 0;border-block:1px solid var(--linea2)}
+.eh-nacion__dato{padding:.7rem .7rem .7rem 0}
+.eh-nacion__dato b{display:block;font-size:1.24rem;font-weight:800;font-stretch:108%;color:var(--texto);line-height:1.15}
+.eh-nacion__dato span{display:block;font-size:.86rem;color:var(--tenue);margin-top:.1rem}
+.eh-nacion__orgullo{list-style:none;padding:0;margin:0 0 1rem}
+.eh-nacion__orgullo li{position:relative;padding-left:1.45rem;margin-bottom:.6rem;color:var(--suave);line-height:1.5}
+.eh-nacion__orgullo li::before{content:"\2605";position:absolute;left:0;top:0;color:var(--realce);font-size:.86em}
+.eh-nacion__inspira{font-size:.86rem;color:var(--tenue);margin:.6rem 0 1.1rem}
+.eh-nacion__figuras{margin:0 0 1.4rem}
+.eh-nacion__figuras dt{font-weight:700;color:var(--texto)}
+.eh-nacion__figuras dd{margin:.1rem 0 .8rem;color:var(--suave);line-height:1.5}
+.eh-nacion__minucia{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;margin:1.2rem 0 1.4rem;padding-top:1rem;border-top:1px solid var(--linea2);font-size:.94rem}
+.eh-nacion__minucia dt{color:var(--tenue)}
+.eh-nacion__minucia dd{margin:0;color:var(--suave)}
+.eh-nacion__vecinas{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--linea2)}
+.eh-modal .eh-nacion__inspira{margin:1.2rem 0 0}
+
+.eh-etiqueta{
+  display:inline-block;font-size:.82rem;font-weight:600;line-height:1.3;padding:.2rem .5rem;border-radius:3px;
+  border:1px solid var(--linea2);color:var(--suave);background:transparent;white-space:nowrap;
+}
+.eh-etiqueta--soberano{color:var(--texto);border-color:var(--realce3)}
+.eh-etiqueta--disputado{color:var(--mal);border-color:currentColor}
+.eh-etiqueta--territorio{color:var(--ambar);border-color:currentColor}
+.eh-etiqueta--herencia,.eh-etiqueta--diaspora{color:var(--info);border-color:currentColor}
+.eh-etiqueta--verde{color:var(--bien);border-color:currentColor}
+
+/* =========================================================================
+   FORMULARIOS
+   ========================================================================= */
+.eh-campo{margin-bottom:1.15rem}
+.eh-campo > label{display:block;font-size:1rem;font-weight:600;color:var(--texto);margin-bottom:.35rem}
+.eh-campo__pista{font-size:.88rem;color:var(--tenue);margin-top:.35rem;line-height:1.45}
+.eh-entrada,textarea.eh-entrada,select.eh-entrada{
+  width:100%;background:var(--panel3);border:1.5px solid var(--linea2);
+  color:var(--texto);font-family:var(--sans);font-size:1rem;
+  padding:.76rem .85rem;border-radius:var(--radio-s);
+}
+.eh-entrada:focus{border-color:var(--realce2);outline:3px solid color-mix(in srgb,var(--realce2) 28%,transparent);outline-offset:0}
+.eh-entrada::placeholder{color:var(--tenue);opacity:.8}
+textarea.eh-entrada{min-height:110px;resize:vertical;line-height:1.55}
+select.eh-entrada{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%235a7298' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right .85rem center;padding-right:2.2rem}
+.eh-entrada.malo{border-color:var(--mal)}
+.eh-error{color:var(--mal);font-size:.9rem;font-weight:600;margin-top:.35rem;display:none}
+.eh-error.on{display:block}
+
+/* La casilla de consentimiento. Deliberadamente grande y con mucho aire: es
+   la prueba legal del tratamiento de datos, no un adorno del formulario. */
+.eh-casilla{
+  display:flex;gap:.8rem;align-items:flex-start;
+  background:var(--panel);border:1px solid var(--linea2);
+  border-radius:var(--radio-s);padding:.95rem 1.05rem;margin-bottom:.85rem;cursor:pointer;
+}
+.eh-casilla:hover{border-color:var(--texto)}
+.eh-casilla input{margin:.2rem 0 0;width:20px;height:20px;flex-shrink:0;accent-color:var(--rojo)}
+.eh-casilla span{font-size:.94rem;color:var(--suave);line-height:1.55}
+.eh-casilla b{color:var(--texto)}
+.eh-casilla--clave{border-color:var(--realce);background:var(--panel2)}
+
+/* =========================================================================
+   RANGOS Y HONOR
+   ========================================================================= */
+.eh-rango{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:700;line-height:1.3;
+  padding:.22rem .58rem;border-radius:3px;border:1px solid var(--linea2);color:var(--texto);background:transparent;white-space:nowrap;
+}
+.eh-rango--2{border-color:var(--info);color:var(--info)}
+.eh-rango--3{border-color:var(--bien);color:var(--bien)}
+.eh-rango--4{border-color:var(--azul);background:var(--realce-vidrio)}
+.eh-rango--5{border-color:var(--azul);background:var(--azul);color:#fff}
+.eh-rango--6,.eh-rango--7{border-color:var(--rojo);background:var(--rojo);color:#fff}
+
+.eh-barra{height:8px;background:var(--linea);border-radius:0;overflow:hidden;margin:.5rem 0}
+.eh-barra i{display:block;height:100%;background:var(--rojo);transition:width .5s}
+
+.eh-avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  font-weight:800;font-size:1.02rem;color:#fff;background:var(--azul);
+}
+.eh-avatar--g{width:88px;height:88px;font-size:2rem}
+.eh-avatar--p{width:34px;height:34px;font-size:.82rem}
+
+/* =========================================================================
+   MURO Y CHAT
+   ========================================================================= */
+.eh-mensaje{display:flex;gap:.75rem;padding:.95rem 0;border-bottom:1px solid var(--linea)}
+.eh-mensaje:last-child{border-bottom:0}
+.eh-mensaje__cuerpo{flex:1;min-width:0}
+.eh-mensaje__cabeza{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.2rem}
+.eh-mensaje__quien{font-weight:700;color:var(--texto)}
+.eh-mensaje__meta{font-size:.84rem;color:var(--tenue)}
+.eh-mensaje__texto{color:var(--suave);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.eh-chat{display:grid;grid-template-columns:230px 1fr;gap:1rem;min-height:min(66vh,620px)}
+.eh-chat__salas{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);padding:.6rem;overflow-y:auto;max-height:min(66vh,620px)}
+.eh-chat__sala{
+  display:flex;align-items:center;gap:.55rem;width:100%;text-align:left;
+  background:none;border:0;color:var(--suave);font-family:var(--sans);font-size:.95rem;
+  padding:.65rem .7rem;border-radius:var(--radio-s);cursor:pointer;
+}
+.eh-chat__sala:hover{background:var(--panel2);color:var(--texto)}
+.eh-chat__sala.on{background:var(--azul);color:#fff;font-weight:700}
+.eh-chat__sala small{display:block;font-weight:400;opacity:.8}
+.eh-chat__sala:disabled{opacity:.5;cursor:not-allowed}
+.eh-chat__panel{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);display:flex;flex-direction:column;overflow:hidden}
+.eh-chat__cabeza{padding:.85rem 1.1rem;border-bottom:1px solid var(--linea);background:var(--panel2)}
+.eh-chat__flujo{flex:1;overflow-y:auto;padding:.6rem 1.1rem;min-height:220px;max-height:min(50vh,440px)}
+.eh-chat__pie{padding:.8rem 1.1rem;border-top:1px solid var(--linea);display:flex;gap:.6rem;align-items:flex-end}
+.eh-chat__pie textarea{flex:1;min-height:44px;max-height:130px}
+/* En el teléfono las salas van en una fila que se corre con el dedo: apiladas
+   eran una pantalla entera antes de llegar a la conversación. */
+@media (max-width:820px){
+  .eh-chat{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .eh-chat__salas{display:flex;gap:.3rem;overflow-x:auto;max-height:none;padding:.4rem}
+  .eh-chat__sala{flex:0 0 auto;width:auto;max-width:15rem;white-space:nowrap}
+}
+
+/* =========================================================================
+   TABLA DEL CRM
+   ========================================================================= */
+.eh-tabla-caja{overflow-x:auto;border:1px solid var(--linea);border-radius:var(--radio);background:var(--panel)}
+.eh-tabla{width:100%;border-collapse:collapse;font-size:.92rem;min-width:820px}
+.eh-tabla th{
+  text-align:left;padding:.75rem .85rem;background:var(--panel2);font-weight:700;color:var(--texto);
+  border-bottom:2px solid var(--texto);white-space:nowrap;position:sticky;top:0;z-index:2;
+}
+.eh-tabla td{padding:.7rem .85rem;border-bottom:1px solid var(--linea);color:var(--suave);vertical-align:middle}
+.eh-tabla tbody tr:hover td{background:var(--panel2)}
+.eh-tabla tbody tr:last-child td{border-bottom:0}
+.eh-tabla__vacio{text-align:center;padding:2.5rem 1rem;color:var(--tenue)}
+
+/* =========================================================================
+   PESTAÑAS
+   ========================================================================= */
+.eh-pestanas{display:flex;gap:.2rem;border-bottom:2px solid var(--texto);margin-bottom:1.6rem;overflow-x:auto;scrollbar-width:none}
+.eh-pestanas::-webkit-scrollbar{display:none}
+.eh-pestanas button{
+  background:none;border:0;color:var(--suave);font-family:var(--sans);font-size:1rem;font-weight:600;
+  padding:.75rem 1rem;cursor:pointer;white-space:nowrap;border-radius:var(--radio-s) var(--radio-s) 0 0;
+}
+.eh-pestanas button:hover{background:var(--realce-vidrio);color:var(--texto)}
+.eh-pestanas button.on{background:var(--texto);color:var(--bg)}
+.eh-pestanas button.on .eh-tenue{color:inherit;opacity:.75}
+.eh-pestanas button:focus-visible{outline-offset:-3px}
+.eh-hoja{display:none}
+.eh-hoja.on{display:block}
+
+/* =========================================================================
+   REDES SOCIALES
+   ========================================================================= */
+.eh-redes{display:flex;gap:.55rem;flex-wrap:wrap}
+.eh-red{
+  display:inline-flex;align-items:center;gap:.5rem;background:transparent;border:1.5px solid var(--linea2);
+  border-radius:var(--radio-s);padding:.6rem .85rem;color:var(--texto);font:600 .92rem/1.2 var(--sans);text-decoration:none;cursor:pointer;
+}
+.eh-red:hover{border-color:var(--texto);background:var(--realce-vidrio)}
+.eh-red svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
+.eh-red--sin{opacity:.55;cursor:default}
+.eh-red--sin:hover{border-color:var(--linea2);background:transparent}
+
+/* =========================================================================
+   PIE
+   ========================================================================= */
+.eh-pie{background:var(--bg);color:var(--texto);padding-block:3.4rem 1.8rem}
+.eh-pie__rejilla{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-bottom:2.4rem}
+.eh-pie h5{font-size:1.02rem;margin:0 0 .75rem;font-weight:700;color:var(--texto)}
+.eh-pie ul{list-style:none;padding:0;margin:0}
+.eh-pie li{margin-bottom:.5rem}
+.eh-pie li a{color:var(--suave);font-size:.96rem;text-decoration:none}
+.eh-pie li a:hover{color:#fff;text-decoration:underline}
+.eh-pie__legal{border-top:1px solid var(--linea);padding-top:1.2rem;font-size:.86rem;color:var(--tenue);display:flex;gap:.6rem 1.4rem;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+/* =========================================================================
+   MODAL Y AVISO FLOTANTE
+   ========================================================================= */
+.eh-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:1rem;background:rgba(4,16,38,.72)}
+.eh-modal.on{display:grid}
+.eh-modal__caja{position:relative;background:var(--panel);border-radius:var(--radio-g);padding:1.7rem;width:min(620px,100%);max-height:90vh;overflow-y:auto;box-shadow:var(--sombra-g)}
+.eh-modal__caja:focus{outline:none}
+.eh-modal__caja--ancha{width:min(760px,100%)}
+.eh-modal__caja h3{margin-top:1.5rem}
+.eh-modal__caja p{color:var(--suave)}
+/* La x acompaña mientras se lee; no ocupa sitio porque el margen se come su alto. */
+.eh-modal__caja--ancha > .eh-mapa__cerrar.sobre{position:sticky;top:0;right:auto;display:grid;place-items:center;width:42px;height:42px;padding:0;margin:-1rem -1rem calc(-.7rem - 42px) auto}
+.eh-modal__caja > .eh-estampa{margin:-1.7rem -1.7rem 1.3rem;border-radius:0}
+.eh-modal__caja > .eh-estampa ~ .eh-mapa__cerrar,.eh-modal__caja > .eh-mapa__cerrar{z-index:3}
+.eh-modal__caja > .eh-mapa__cerrar.sobre{background:rgba(4,16,38,.62);color:#fff;border-radius:var(--radio-s);top:.7rem;right:.7rem}
+
+.eh-toast{
+  position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,170%);
+  background:var(--azul);color:#fff;padding:.85rem 1.3rem;border-radius:var(--radio-s);font-size:.96rem;font-weight:600;
+  box-shadow:var(--sombra-g);z-index:200;transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center;
+}
+.eh-toast.on{transform:translate(-50%,0)}
+
+/* Estados de carga y error: cargando | ok | error, siempre los tres. */
+.eh-cargando{text-align:center;padding:2.5rem 1rem;color:var(--tenue)}
+.eh-cargando::before{
+  content:"";display:block;width:26px;height:26px;margin:0 auto .8rem;
+  border:3px solid var(--linea2);border-top-color:var(--rojo);border-radius:50%;animation:eh-gira .8s linear infinite;
+}
+@keyframes eh-gira{to{transform:rotate(360deg)}}
+
+.eh-oculto{display:none!important}
+.eh-solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media print{
+  .eh-nav,.eh-pie,.eh-toast,.eh-canto{display:none}
+  body{background:#fff;color:#000}
+}
+
+/* =========================================================================
+   BANDERAS
+   Dibujadas en SVG por activos/js/banderas.js, no emoji: Windows no trae los
+   emoji de bandera y 🇺🇸 se ve allí como las letras «US».
+   ========================================================================= */
+.eh-bandera{display:inline-block;vertical-align:middle;flex-shrink:0;border-radius:2px;box-shadow:0 0 0 1px rgba(10,49,97,.16)}
+.eh-bandera--g{border-radius:3px}
+
+/* =========================================================================
+   EL GLOBO  (activos/js/globo.js)
+   =========================================================================
+   El lienzo se dimensiona desde JavaScript, no desde aquí: un canvas con el
+   tamaño puesto en CSS se estira como una imagen y las costas salen borrosas
+   en cualquier pantalla de densidad doble. Aquí solo va el marco, los mandos
+   y la tira de banderas.
+   ========================================================================= */
+.eh-globo{position:relative;background:radial-gradient(ellipse at 50% 34%,#0d3468,transparent 66%),var(--bg);color:var(--texto);border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
+.eh-globo__escena{position:relative;overflow:hidden}
+
+/* touch-action:none es obligatorio y no es cosmético: sin él, en un teléfono
+   el navegador se queda el gesto para desplazar la página y el globo no gira
+   nunca. El precio es que hay que dejar sitio arriba y abajo para hacer
+   scroll, y de eso se encarga el margen de la sección. */
+.eh-globo__lienzo{display:block;margin:0 auto;touch-action:none;cursor:grab}
+.eh-globo__lienzo:active{cursor:grabbing}
+.eh-globo__lienzo:focus-visible{outline:3px solid var(--realce2);outline-offset:-3px}
+
+.eh-globo__mandos{position:absolute;right:.6rem;top:.6rem;display:flex;flex-direction:column;gap:.35rem}
+.eh-globo__mandos button{
+  width:38px;height:38px;display:grid;place-items:center;background:rgba(4,16,38,.72);color:#fff;
+  border:1px solid var(--linea2);border-radius:var(--radio-s);font-size:1.05rem;line-height:1;cursor:pointer;
+}
+.eh-globo__mandos button:hover{background:#fff;color:var(--azul)}
+.eh-globo__mandos button.on{background:var(--rojo);border-color:var(--rojo)}
+.eh-globo__mandos button:disabled{opacity:.35;cursor:default}
+
+/* El buscador del globo: 24 naciones, 64 disputas y más de cien ciudades no
+   se encuentran girando la esfera a mano. */
+.eh-globo__busca{position:absolute;left:.6rem;top:.6rem;width:min(280px,calc(100% - 5rem));z-index:4}
+.eh-globo__busca input{width:100%;background:rgba(4,16,38,.78);color:#fff;border:1px solid var(--linea2);border-radius:var(--radio-s);padding:.55rem .75rem;font:500 1rem/1.2 var(--sans)}
+.eh-globo__busca input::placeholder{color:#b9cbe6;opacity:1}
+.eh-globo__busca ul{list-style:none;margin:.25rem 0 0;padding:.25rem;background:var(--panel);border:1px solid var(--linea2);border-radius:var(--radio-s);max-height:270px;overflow-y:auto}
+.eh-globo__busca li{padding:.5rem .6rem;border-radius:3px;cursor:pointer;font-size:.95rem;line-height:1.25;color:var(--texto)}
+.eh-globo__busca li small{display:block;color:var(--tenue);font-size:.82rem}
+.eh-globo__busca li[aria-selected="true"],.eh-globo__busca li:hover{background:var(--rojo)}
+.eh-globo__busca li[aria-selected="true"] small,.eh-globo__busca li:hover small{color:#ffe6ec}
+
+/* LAS PESTAÑAS de debajo del globo: se ve una tira cada vez. */
+.eh-globo__pestanas{display:flex;overflow-x:auto;border-top:1px solid var(--linea);padding:0 .4rem;scrollbar-width:none}
+.eh-globo__pestanas::-webkit-scrollbar{display:none}
+.eh-globo__pestanas button{
+  flex:0 0 auto;padding:.85rem .85rem .75rem;background:none;border:0;border-bottom:3px solid transparent;
+  color:var(--suave);font:600 .98rem/1.2 var(--sans);cursor:pointer;white-space:nowrap;
+}
+.eh-globo__pestanas button small{font-size:.8em;font-weight:500;color:var(--tenue);margin-left:.15rem}
+.eh-globo__pestanas button:hover{color:#fff}
+.eh-globo__pestanas button[aria-selected="true"]{color:#fff;border-bottom-color:var(--rojo2)}
+.eh-globo__pestanas button:focus-visible{outline-offset:-3px}
+.eh-globo__cajon > :first-child{border-top:1px solid var(--linea)}
+
+/* LAS RUTAS: cada una es un botón que pone el globo en marcha. */
+.eh-globo__rutas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 1.6rem;padding:.4rem .8rem .8rem}
+.eh-globo__rutas button{
+  display:grid;grid-template-columns:1fr auto;gap:.1rem .8rem;align-content:start;padding:.8rem 0;text-align:left;
+  background:none;border:0;border-bottom:1px solid var(--linea);color:var(--texto);font:400 .94rem/1.4 var(--sans);cursor:pointer;
+}
+.eh-globo__rutas strong{font-size:1.08rem;font-weight:700;line-height:1.2}
+.eh-globo__rutas span{grid-column:1/-1;color:var(--suave)}
+.eh-globo__rutas .eh-globo__rutas-anos{grid-column:2;grid-row:1;color:var(--tenue);font-size:.86rem;white-space:nowrap;align-self:baseline}
+.eh-globo__rutas button:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:var(--rojo2)}
+
+/* Por dónde va el barco. Vive abajo del globo mientras dura el viaje. */
+.eh-globo__viaje{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;display:none;align-items:center;gap:.5rem;flex-wrap:wrap;
+  padding:2.6rem .9rem .8rem;background:linear-gradient(transparent,rgba(4,16,38,.88) 46%);pointer-events:none;
+}
+.eh-globo__viaje.on{display:flex}
+.eh-globo__viaje p{flex:1 1 260px;margin:0;line-height:1.25}
+.eh-globo__viaje strong{display:block;font-size:.94rem;font-weight:600;color:var(--suave)}
+.eh-globo__viaje span{display:block;min-height:1.3em;font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:700;font-stretch:108%;color:#fff}
+.eh-globo__viaje button{pointer-events:auto;padding:.55rem .9rem;background:rgba(4,16,38,.72);border:1px solid var(--linea2);border-radius:var(--radio-s);color:#fff;font:600 .92rem/1.2 var(--sans);cursor:pointer}
+.eh-globo__viaje button:hover{background:#fff;color:var(--azul)}
+.eh-globo--lateral .eh-globo__panel.on ~ .eh-globo__viaje,.eh-globo__viaje:has(~ .eh-globo__panel.on){display:none}
+
+/* Las banderas. Envuelven: a lo ancho y con desplazamiento, diez de las
+   veinticuatro quedaban fuera de la vista. */
+.eh-globo__tira{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.3rem;padding:.6rem}
+.eh-globo__bandera{
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.45rem .15rem;
+  background:none;border:1px solid transparent;border-radius:var(--radio-s);cursor:pointer;
+}
+.eh-globo__bandera span{
+  font-size:.74rem;line-height:1.15;color:var(--suave);text-align:center;font-family:var(--sans);
+  /* Dos líneas y a cortar: «República Dominicana» en una sola línea obligaría
+     a una tira con casillas del doble de ancho por un solo nombre largo. */
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.eh-globo__bandera:hover{border-color:var(--linea2);background:var(--realce-vidrio)}
+.eh-globo__bandera:hover span{color:#fff}
+
+/* El aumento actual. Sin este número, al ampliar mucho uno se pierde y no
+   sabe si está en x3 o en x20. */
+.eh-globo__aumento{
+  position:absolute;right:3.6rem;top:.6rem;padding:.3rem .55rem;border-radius:var(--radio-s);
+  background:rgba(4,16,38,.72);color:#fff;font-size:.86rem;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.eh-globo__aumento.on{opacity:1}
+
+/* Interruptores de capa */
+.eh-globo__capas{display:flex;gap:.35rem 1.1rem;flex-wrap:wrap;padding:.7rem .8rem;border-top:1px solid var(--linea);font-size:.88rem;color:var(--suave)}
+.eh-globo__capas label{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.eh-globo__capas input{accent-color:var(--rojo);cursor:pointer;width:16px;height:16px;margin:0}
+/* El selector de qué mide el color de los estados de EE.UU. Va en la misma
+   fila que las casillas porque es lo mismo: decide qué se ve. */
+.eh-globo__medida{display:inline-flex;align-items:center;gap:.4rem;color:var(--tenue)}
+.eh-globo__medida select{background:var(--panel3);color:var(--texto);border:1px solid var(--linea2);border-radius:var(--radio-s);padding:.2rem .35rem;font:inherit;cursor:pointer}
+
+/* La línea del tiempo */
+.eh-globo__tiempo{padding:.8rem;border-top:1px solid var(--linea)}
+.eh-globo__tiempo-fila{display:flex;align-items:center;gap:.7rem}
+.eh-globo__tiempo-fila input[type=range]{flex:1;accent-color:var(--rojo);cursor:pointer;min-width:0}
+.eh-globo__tiempo-fila button{flex:0 0 auto;padding:.42rem .8rem;border-radius:var(--radio-s);background:none;border:1px solid var(--linea2);color:var(--suave);font:600 .88rem/1.2 var(--sans);cursor:pointer}
+.eh-globo__tiempo-fila button.on{border-color:#fff;background:#fff;color:var(--azul)}
+.eh-globo__tiempo-ano{flex:0 0 auto;min-width:3.6rem;text-align:right;font-size:1.2rem;font-weight:800;font-stretch:110%;font-variant-numeric:tabular-nums}
+.eh-globo__tiempo-texto{font-size:.92rem;color:var(--suave)}
+.eh-globo__tiempo-texto:not(:empty){margin-top:.55rem}
+.eh-globo__tiempo-texto p{margin:.3rem 0 0}
+
+/* El renglón que dice cuánta gente hay inscrita y de dónde sale ese número. */
+.eh-globo__miembros{margin:0;padding:.65rem .8rem;border-top:1px solid var(--linea);font-size:.9rem;color:var(--suave)}
+.eh-globo__miembros:empty{display:none}
+.eh-globo__miembros strong{color:#fff;font-size:1.05rem}
+
+/* La tira de ciudades con historia. Es lo que hace que las fichas se
+   encuentren: antes había que ampliar el globo tres veces y media para toparse
+   con la primera, y quien abría la portada no se enteraba de que existían. */
+.eh-globo__ciudades{padding:.75rem .8rem;border-top:1px solid var(--linea)}
+.eh-globo__ciudades-tit{margin:0 0 .5rem;font-size:.92rem;color:var(--texto);font-weight:600}
+.eh-globo__ciudades-lista{
+  display:flex;flex-wrap:wrap;gap:.35rem;
+  /* Envuelve en vez de desplazarse: son nombres de ancho muy desigual. Con
+     techo de altura y desplazamiento propio para que cien no empujen el resto
+     de la página fuera. */
+  max-height:15rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linea2) transparent;
+}
+.eh-globo__ciudades-lista button{
+  flex:0 0 auto;display:inline-flex;align-items:baseline;gap:.35rem;padding:.34rem .6rem;border-radius:3px;
+  background:transparent;border:1px solid var(--linea2);color:var(--texto);font:500 .88rem/1.25 var(--sans);cursor:pointer;
+}
+.eh-globo__ciudades-lista button span{font-size:.78rem;color:var(--tenue)}
+.eh-globo__ciudades-lista button:hover{background:#fff;color:var(--azul);border-color:#fff}
+.eh-globo__ciudades-lista button:hover span{color:#36527c}
+
+/* La tira de disputas reutiliza la de ciudades; solo añade el rombo y la nota
+   de debajo. */
+.eh-globo__rombo{display:inline-block;flex:0 0 auto;align-self:center;width:8px;height:8px;margin-right:.1rem;border-radius:1px;transform:rotate(45deg);box-shadow:0 0 0 1px rgba(3,12,30,.85)}
+/* Los títulos de disputa son largos: en un teléfono, sin dejarlos partirse, el
+   botón salía por el borde de la pantalla. */
+.eh-globo__disputas .eh-globo__ciudades-lista button{flex:0 1 auto;max-width:100%;text-align:left}
+.eh-globo__disputas-nota{margin:.5rem 0 0;font-size:.84rem}
+.eh-globo__proximas{list-style:none;padding-left:0!important}
+.eh-globo__proximas li{display:flex;gap:.6rem;align-items:baseline;margin:.25rem 0}
+.eh-globo__proxima-fecha{flex:0 0 6.4rem;color:var(--texto);font-weight:600;font-variant-numeric:tabular-nums}
+.eh-globo__proximas button{background:none;border:0;padding:0;color:var(--suave);text-align:left;cursor:pointer;font:inherit}
+.eh-globo__proximas button:hover{color:#fff;text-decoration:underline}
+/* La pista de la rueda: sale un momento cuando alguien gira la rueda sobre el
+   globo sin haberlo pulsado, y se va sola. */
+.eh-globo__pista{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);background:rgba(4,16,38,.9);color:#fff;padding:.5rem .85rem;border-radius:var(--radio-s);font-size:.9rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.eh-globo__pista.on{opacity:1}
+.eh-globo__disputas-faltan{margin:.4rem 0 0;font-size:.86rem;color:var(--tenue)}
+.eh-globo__disputas-faltan summary{cursor:pointer;color:var(--suave)}
+.eh-globo__disputas-faltan ul{margin:.3rem 0 0;padding-left:1.1rem}
+.eh-globo__estado{display:flex;align-items:center;gap:.5rem;margin:.2rem 0 .6rem;font-weight:700}
+.eh-globo__neutral{border-left:3px solid var(--linea2);padding:.1rem 0 .1rem .7rem;color:var(--suave);font-size:.92rem}
+.eh-globo__hitos{margin:.2rem 0 .6rem;padding-left:1.1rem;font-size:.9rem}
+.eh-globo__hitos li{margin:.15rem 0}
+
+/* EL PANEL DE DETALLE
+   Se acopla a un lado del globo y NO lo tapa: el lienzo recoloca su centro
+   para seguir entero a la vista (eso lo hace medir(), en globo.js). En un
+   teléfono no hay lado: se abre DEBAJO del globo, con el globo entero encima.
+   Compartiendo los 390 px de alto, del globo quedaba una franja y de la ficha
+   solo la foto. Cuál de los dos, lo dice el JavaScript con la clase
+   .eh-globo--lateral, que es el único que sabe cuánto mide el contenedor. */
+.eh-globo__panel{
+  position:relative;display:none;max-height:min(56vh,520px);border-top:1px solid var(--linea2);background:var(--bg2);
+  padding:1.2rem 1.2rem 1.5rem;overflow-y:auto;overscroll-behavior:contain;
+}
+/* En columna flexible para que los márgenes negativos no se fundan entre ellos:
+   en bloque, la foto quedaba separada del borde de arriba. */
+.eh-globo__panel.on{display:flex;flex-direction:column}
+.eh-globo__panel>*{flex:none}
+.eh-globo--lateral .eh-globo__panel{
+  position:absolute;display:flex;flex-direction:column;right:0;left:auto;top:0;bottom:0;width:min(390px,42%);max-height:none;border-top:0;border-left:1px solid var(--linea2);
+  /* Fuera de la vista y sin ocupar sitio mientras está cerrado: con
+     visibility:hidden deja de ser alcanzable con el tabulador. */
+  transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s;
+}
+.eh-globo--lateral .eh-globo__panel.on{transform:none;visibility:visible}
+/* Pegada arriba mientras se lee, y sin ocupar sitio: el margen de abajo se
+   come su propio alto. */
+.eh-globo__panel-cerrar{position:sticky;z-index:3;top:-.6rem;margin:-.6rem -.6rem calc(.6rem - 38px) auto;width:38px;height:38px;display:grid;place-items:center;background:rgba(4,16,38,.6);color:#fff;border:1px solid var(--linea2);border-radius:var(--radio-s);font-size:1.3rem;line-height:1;cursor:pointer}
+.eh-globo__panel-cerrar:hover{background:#fff;color:var(--azul)}
+/* Al bajar, el texto se apaga antes de llegar a la equis en vez de pasarle por
+   debajo. Con foto arriba, solo cuando la foto ya pasó: lo dice globo.js. */
+.eh-globo__panel::before{content:"";position:sticky;flex:none;z-index:2;top:-1.2rem;height:4rem;margin:-1.2rem -1.2rem -2.8rem;background:linear-gradient(var(--bg2) 72%,rgba(10,41,80,0));opacity:0;pointer-events:none;transition:opacity .15s}
+.eh-globo__panel--baja::before{opacity:1}
+.eh-globo__panel-cab{display:flex;gap:.8rem;align-items:center;margin:0 2.6rem .8rem 0}
+.eh-globo__panel-cab h4{margin:0;font-size:1.35rem;font-weight:800;font-stretch:110%;line-height:1.1}
+.eh-globo__panel-cab p{margin:.15rem 0 0;font-size:.86rem}
+.eh-globo__panel h5{margin:1.1rem 0 .3rem;font-size:1rem;font-weight:700;color:var(--texto)}
+.eh-globo__panel p{font-size:.94rem;line-height:1.55;color:var(--suave);margin:0 0 .6rem}
+.eh-globo__panel ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.eh-globo__panel li{font-size:.94rem;line-height:1.5;color:var(--suave);margin-bottom:.3rem}
+.eh-globo__panel .eh-pregunta{margin:1.1rem 0 .9rem}
+.eh-globo__panel .eh-pregunta summary{padding:.75rem 0;font-size:.98rem}
+.eh-globo__panel .eh-pregunta p{padding:0 0 .7rem}
+.eh-globo__lema{font-family:var(--serif);font-style:italic;font-size:1.14rem!important;color:var(--texto)!important;margin-bottom:.8rem!important}
+/* La parte que incomoda se marca, no se esconde: es media razón de ser del sitio. */
+.eh-globo__incomoda{border-left:3px solid var(--realce);padding-left:.75rem;color:var(--texto)!important}
+.eh-globo__datos{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.6rem 0 .8rem;font-size:.9rem}
+.eh-globo__dato{display:contents}
+.eh-globo__datos dt{color:var(--tenue);white-space:nowrap}
+.eh-globo__datos dd{margin:0;color:var(--texto)}
+.eh-globo__panel-ir{display:inline-block;margin:.7rem .4rem 0 0;padding:.5rem .85rem;background:none;border:1px solid var(--linea2);border-radius:var(--radio-s);color:var(--texto);font:600 .88rem/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.eh-globo__panel-ir:hover{background:#fff;color:var(--azul);border-color:#fff}
+.eh-globo__estampa{margin:-1.2rem -1.2rem 1rem;aspect-ratio:21/10;border-radius:0}
+.eh-globo--lateral .eh-globo__estampa{aspect-ratio:16/10}
+
+/* El retrato dibujado dentro de una ficha de ciudad */
+.eh-globo__retrato{margin:.5rem 0;display:flex;justify-content:center}
+.eh-globo__retrato svg{width:100%;max-width:150px;height:auto;border-radius:var(--radio-s)}
+
+@media (max-width:560px){
+  .eh-globo{margin-inline:-1.1rem;border-radius:0;border-inline:0}
+  .eh-globo__tira{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .eh-globo__ciudades-lista{max-height:13rem}
+  .eh-globo__tiempo-fila{flex-wrap:wrap}
+  .eh-globo__tiempo-fila input[type=range]{order:3;flex-basis:100%}
+}
+
+/* =========================================================================
+   NOTICIAS
+   =========================================================================
+   Sin fotos, a propósito: una foto de un medio es una petición a ese medio
+   que el lector no ha pedido. La noticia se sostiene con el titular, que es lo
+   único que importa, y con quién lo dice. */
+.eh-noticias__resumen{margin:0;color:var(--suave)}
+.eh-noticias__resumen strong{color:var(--texto)}
+.eh-noticias__mandos{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;align-items:center;margin:0 0 1.2rem;font-size:.92rem;color:var(--suave)}
+.eh-noticias__mandos label{display:inline-flex;align-items:center;gap:.45rem}
+.eh-noticias__mandos select{background:var(--panel);color:var(--texto);border:1.5px solid var(--linea2);border-radius:var(--radio-s);padding:.42rem .55rem;font:inherit;max-width:15rem}
+.eh-noticias__lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:0 2.2rem}
+.eh-noticia{border-top:2px solid var(--texto);padding:.9rem 0 1.7rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.eh-noticia__cab{display:flex;gap:.2rem 1rem;flex-wrap:wrap;justify-content:space-between;font-size:.86rem;color:var(--tenue)}
+.eh-noticia__cab time{white-space:nowrap}
+.eh-noticia h3{font-size:1.2rem;line-height:1.24;margin:0;font-stretch:100%;overflow-wrap:anywhere}
+.eh-noticia__titular{color:var(--texto);text-decoration:none}
+.eh-noticia__titular:hover{text-decoration:underline;text-decoration-color:var(--realce);text-decoration-thickness:2px}
+.eh-noticia__firma{display:flex;gap:.3rem .5rem;flex-wrap:wrap;align-items:center;font-size:.88rem;color:var(--tenue)}
+.eh-noticia__firma strong{color:var(--texto);font-weight:600}
+.eh-noticia__dueno{font-style:italic}
+/* Desde dónde mira el medio. El color entra por --c para que la leyenda y la
+   tarjeta no puedan decir cosas distintas; la letra va en tinta porque un
+   pastel sobre blanco no se lee. */
+.eh-noticia__sesgo{display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap;font-size:.84rem;font-weight:600;color:var(--suave)}
+.eh-noticia__sesgo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(10,49,97,.35)}
+.eh-noticia__mas{border-top:1px solid var(--linea);padding-top:.6rem}
+.eh-noticia__mas p{margin:0 0 .4rem;font-size:.86rem;color:var(--tenue)}
+.eh-noticia__mas ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.eh-noticia__otro{display:block;color:var(--suave);font-size:.94rem;line-height:1.35;text-decoration:none;margin-bottom:.2rem}
+.eh-noticia__otro:hover{color:var(--texto);text-decoration:underline}
+.eh-noticia__mapa{margin-top:auto;align-self:flex-start;font-size:.92rem;font-weight:600;color:var(--realce2)}
+.eh-noticias__solo{display:inline-flex;align-items:center;gap:.7rem;color:var(--texto);font-weight:600}
+.eh-noticias__sub{margin:3rem 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.7rem)}
+.eh-guiones .eh-noticias__intro{margin:0 0 .8rem;color:var(--suave)}
+.eh-guiones details>.eh-noticias__medios{padding-left:0}
+.eh-noticias__claves{display:flex;flex-wrap:wrap;gap:.3rem}
+.eh-noticias__claves span{font-size:.84rem;padding:.14rem .5rem;border-radius:3px;background:var(--panel2);border:1px solid var(--linea);color:var(--suave)}
+.eh-noticias__leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.6rem 0 1rem}
+.eh-noticias__medios{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem 1.4rem;margin-top:.9rem}
+.eh-noticias__pais h4{display:flex;align-items:center;gap:.5rem;margin:0 0 .4rem}
+.eh-noticias__pais ul{list-style:none;margin:0;padding:0;font-size:.9rem;color:var(--suave);display:grid;gap:.28rem}
+.eh-noticias__pais li.caido{opacity:.5;text-decoration:line-through}
+/* Lo que el globo enseña de las noticias dentro de la ficha de una disputa. */
+.eh-globo__noticias{margin:.2rem 0 .7rem;padding:0!important;list-style:none;display:grid;gap:.65rem}
+.eh-globo__noticias a{color:var(--texto);line-height:1.35;text-decoration:none}
+.eh-globo__noticias a:hover{text-decoration:underline}
+.eh-globo__noticias .eh-noticia__firma{font-size:.84rem;margin-top:.15rem}

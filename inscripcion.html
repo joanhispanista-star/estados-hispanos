@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inscribirme | Los Estados Hispanos</title>
+<meta name="description" content="Inscríbete en Los Estados Hispanos. Es gratis, toma dos minutos y se puede deshacer cuando quieras.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="activos/img/icono.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inscríbete en Los Estados Hispanos">
+<meta property="og:description" content="No somos pocos: estamos separados. 24 naciones, 500 millones de hablantes, una sola voz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="activos/css/hispano.css">
+</head>
+
+<body data-pagina="inscripcion" data-base="">
+<main id="ehPrincipal">
+
+  <section class="eh-frontis">
+    <div class="eh-limite eh-frontis__caja">
+      <div id="ehQuienInvita"></div>
+      <h1>Entrar al movimiento</h1>
+      <p class="eh-plomo">Es gratis y siempre lo será. Toma dos minutos.</p>
+    </div>
+  </section>
+
+  <section class="eh-seccion eh-seccion--apretada">
+    <div class="eh-limite eh-lectura">
+
+      <div class="eh-lectura__lado">
+        <h2 class="eh-lado__titulo">Qué pasa con tus datos</h2>
+        <ul class="eh-lista">
+          <li>Tu correo no se le muestra a nadie.</li>
+          <li>Nunca pedimos tu dirección.</li>
+          <li>Puedes entrar con un seudónimo.</li>
+          <li>Te retiras y lo borras todo con un botón, sin escribirle a nadie.</li>
+        </ul>
+        <h2 class="eh-lado__titulo">¿Ya te inscribiste?</h2>
+        <form id="ehFormaEntrar" onsubmit="return false" novalidate>
+          <input class="eh-entrada" id="fEntrarCorreo" type="email" aria-label="Tu correo" placeholder="Tu correo" autocomplete="email">
+          <input class="eh-entrada eh-oculto" id="fEntrarClave" type="password" aria-label="Contraseña"
+                 placeholder="Contraseña" autocomplete="current-password">
+          <button class="eh-boton" type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <div>
+      <div id="ehAvisoModo"></div>
+
+      <!-- =========================================================
+           EL FORMULARIO
+           ========================================================= -->
+      <form id="ehForma" class="eh-forma" onsubmit="return false" novalidate>
+
+        <div class="eh-campo">
+          <label for="fNombre">Nombre y apellido</label>
+          <input class="eh-entrada" id="fNombre" name="nombre" type="text"
+                 autocomplete="name" maxlength="80" required>
+          <p class="eh-campo__pista">Puedes usar un seudónimo si participar en política tiene un costo donde vives.</p>
+          <p class="eh-error" id="eNombre">Hace falta un nombre.</p>
+        </div>
+
+        <div class="eh-campo">
+          <label for="fCorreo">Correo electrónico</label>
+          <input class="eh-entrada" id="fCorreo" name="correo" type="email"
+                 autocomplete="email" maxlength="120" required>
+          <p class="eh-campo__pista">Es tu llave para entrar. No se muestra a nadie más.</p>
+          <p class="eh-error" id="eCorreo">Ese correo no parece válido.</p>
+        </div>
+
+        <div id="ehCampoClave" class="eh-oculto">
+          <div class="eh-campo">
+            <label for="fClave">Contraseña</label>
+            <input class="eh-entrada" id="fClave" name="clave" type="password"
+                   autocomplete="new-password" minlength="8" maxlength="72">
+            <p class="eh-campo__pista">Mínimo ocho caracteres.</p>
+            <p class="eh-error" id="eClave">La contraseña debe tener al menos ocho caracteres.</p>
+          </div>
+        </div>
+
+        <div class="eh-rejilla eh-rejilla--2" style="gap:0 1rem">
+          <div class="eh-campo">
+            <label for="fNacion">Tu nación</label>
+            <select class="eh-entrada" id="fNacion" name="nacion" required></select>
+            <p class="eh-error" id="eNacion">Elige una nación.</p>
+          </div>
+          <div class="eh-campo">
+            <label for="fCiudad">Ciudad</label>
+            <input class="eh-entrada" id="fCiudad" name="ciudad" type="text" maxlength="60">
+            <p class="eh-campo__pista">Solo la ciudad. Nunca pedimos tu dirección.</p>
+          </div>
+        </div>
+
+        <div class="eh-campo">
+          <label for="fOficio">A qué te dedicas</label>
+          <input class="eh-entrada" id="fOficio" name="oficio" type="text" maxlength="80"
+                 placeholder="Abogada, mecánico, estudiante, comerciante…">
+          <p class="eh-campo__pista">
+            Un movimiento sirve de algo cuando sabe qué sabe hacer su gente.
+          </p>
+        </div>
+
+        <div class="eh-campo">
+          <label>En qué puedes ayudar</label>
+          <div class="eh-ayudas" id="ehAporta"></div>
+        </div>
+
+        <div class="eh-campo">
+          <label for="fBio">Por qué entras <span class="eh-tenue">(opcional)</span></label>
+          <textarea class="eh-entrada" id="fBio" name="biografia" maxlength="400"
+                    placeholder="Dos líneas. Se muestran en tu ficha si eliges ser público."></textarea>
+        </div>
+
+        <!-- =========================================================
+             AUTORIZACIONES
+             Cinco casillas separadas y ninguna premarcada. Agruparlas en una
+             sola invalidaría la autorización del dato sensible. La de aparecer
+             en la comunidad venía marcada hasta el 24-dic-2026: publicar que
+             alguien es de un movimiento político exige que lo pida.
+             ========================================================= -->
+        <h2 class="eh-lado__titulo" style="margin-top:2.6rem">Lo que autorizas</h2>
+        <p style="color:var(--suave);margin-bottom:1rem" id="ehResponsable"></p>
+
+        <label class="eh-casilla eh-casilla--clave" for="cPolitico">
+          <input type="checkbox" id="cPolitico" required>
+          <span>
+            <b>Autorizo el tratamiento de mi afiliación política.</b>
+            La ley colombiana (art. 5 de la Ley 1581 de 2012) clasifica la afiliación a un
+            movimiento político como <b>dato sensible</b>. Autorizo de manera previa, expresa
+            e informada su tratamiento con la única finalidad de acreditarme como miembro,
+            comunicarme convocatorias y llevar el registro interno del movimiento.
+            <b>No estoy obligado a dar esta autorización</b> y puedo negarme sin que se me
+            niegue el acceso al sitio ni a sus contenidos: solo el estatus de miembro depende
+            de ella, porque ese dato <em>es</em> la membresía. Puedo revocarla y pedir la
+            supresión de mis datos en cualquier momento.
+          </span>
+        </label>
+
+        <label class="eh-casilla" for="cTransferencia">
+          <input type="checkbox" id="cTransferencia" required>
+          <span>
+            <b>Autorizo que mis datos se guarden fuera de mi país.</b>
+            Los servidores del movimiento están alojados en el extranjero y los datos se
+            comparten únicamente con los proveedores tecnológicos listados en la política
+            de tratamiento, bajo las mismas obligaciones de seguridad (art. 26 de la Ley 1581).
+          </span>
+        </label>
+
+        <label class="eh-casilla" for="cEdad">
+          <input type="checkbox" id="cEdad" required>
+          <span>
+            <b>Declaro que soy mayor de 18 años.</b>
+            No hay forma segura de afiliar políticamente a un menor de edad, así que no lo
+            hacemos (art. 7 de la Ley 1581).
+          </span>
+        </label>
+
+        <label class="eh-casilla" for="cComunicaciones">
+          <input type="checkbox" id="cComunicaciones">
+          <span>
+            Quiero recibir convocatorias y noticias del movimiento por correo o WhatsApp.
+            <b class="eh-tenue">Opcional.</b> Puedo darme de baja con un clic en cualquier envío.
+          </span>
+        </label>
+
+        <label class="eh-casilla" for="cPublico">
+          <input type="checkbox" id="cPublico">
+          <span>
+            Que mi ficha aparezca en la comunidad, con mi nombre, nación y oficio.
+            <b class="eh-tenue">Opcional.</b> Si no la marcas, entras igual y nadie te ve.
+          </span>
+        </label>
+
+        <p class="eh-error" id="eConsent" style="margin:.4rem 0 1rem">
+          Las tres primeras autorizaciones son necesarias para poder inscribirte.
+        </p>
+
+        <button class="eh-boton eh-boton--fuerte eh-boton--g" type="submit" id="ehEnviar">Inscribirme</button>
+
+        <p style="margin-top:1.1rem;color:var(--suave)">
+          Al inscribirte aceptas los <a href="legal/terminos-y-condiciones.html">términos de uso</a>.
+          Lee el <a href="legal/aviso-de-privacidad.html">aviso de privacidad</a> y la
+          <a href="legal/politica-de-tratamiento-de-datos.html">política de tratamiento</a>.
+        </p>
+      </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="activos/js/config.js"></script>
+<script src="activos/js/bandera.js"></script>
+<script src="activos/js/naciones.js"></script>
+<script src="activos/js/banderas.js"></script>
+<script src="activos/js/contenido.js"></script>
+<script src="activos/js/reputacion.js"></script>
+<script src="activos/js/datos.js"></script>
+<script src="activos/js/redes.js"></script>
+<script src="activos/js/cascaron.js"></script>
+<script src="activos/js/p-inscripcion.js"></script>
+</body>
+</html>

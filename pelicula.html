@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Américas, la película | Los Estados Hispanos</title>
+<meta name="description" content="Un intérprete de corte de San Antonio, Texas, se pone a leerle a la gente sus papeles en vivo y termina uniendo a veinticuatro países con una sola pregunta.">
+<meta name="theme-color" content="#061a38">
+<link rel="icon" type="image/svg+xml" href="activos/img/icono.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Los Estados Hispanos">
+<meta property="og:title" content="Las Américas, la película">
+<meta property="og:description" content="Hay un país que se quedó con el singular. Nosotros nos quedamos con el plural.">
+<meta property="og:image" content="https://joanhispanista-star.github.io/estados-hispanos/activos/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="activos/css/hispano.css">
+</head>
+
+<body data-pagina="pelicula" data-base="">
+<main id="ehPrincipal">
+
+  <section class="eh-noche eh-estreno">
+    <div class="eh-limite eh-estreno__titulo">
+      <h1>Las Américas</h1>
+      <p class="eh-plomo">
+        Hay un país que se quedó con el singular. Nosotros nos quedamos con el plural.
+      </p>
+    </div>
+    <div class="eh-cine eh-cine--ancho" id="ehAvance"></div>
+    <div class="eh-limite">
+      <p class="eh-cine__nota">
+        Avance hecho por computador: los paisajes, la música y las voces. Nadie de carne y hueso
+        aparece en él.
+      </p>
+    </div>
+  </section>
+
+  <section class="eh-seccion" id="historia">
+    <div class="eh-limite eh-lectura">
+      <div class="eh-lectura__lado">
+        <h2>La historia</h2>
+        <p class="eh-suave">Pasa en 2026, entre gente que se conoce por el teléfono. Podría ser esta generación. O la siguiente.</p>
+      </div>
+      <div class="eh-prosa">
+        <p>
+          Miguel Vega, Mike para todo el mundo, es intérprete en un juzgado de San Antonio, Texas.
+          Le pagan por repetir lo que dicen otros. El día que le explica a una mujer hondureña el
+          papel que está a punto de firmar, lo suspenden.
+        </p>
+        <p>
+          Su hija Lucía, de trece años, lo graba en la lavandería del barrio leyéndole a la gente
+          las cartas que nadie le había leído. Al canal le ponen «¿Qué dice ahí?». Una madrugada
+          llama un maestro del Chocó: a una niña la mordió una serpiente y el suero está en Costa
+          Rica. Desconocidos de cuatro países se lo pasan de mano en mano mientras medio
+          continente mira.
+        </p>
+        <p>
+          La red social les apaga el canal. Ellos se ven las caras en Panamá, un aliado por cada
+          país, doscientos años después del congreso al que Bolívar invitó a todos y llegaron
+          cuatro. Allí juran lealtad al movimiento, escriben una sola pregunta y se van a ganarla
+          país por país, con votos.
+        </p>
+        <p>
+          Ganar tiene su trampa. A Mike le ofrecen un doble suyo, hecho por computador, que puede
+          hablar en todas partes a la vez. Y él, que vive de leer lo que otros firman, firma sin
+          leer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="eh-seccion eh-seccion--franja" id="juramento">
+    <div class="eh-limite eh-juramento">
+      <div>
+        <h2>Lo que juran</h2>
+        <blockquote>
+          <p>Juro lealtad al movimiento, y no a quien lo nombre.</p>
+          <p>Juro preguntar antes de decidir.</p>
+          <p>Contar antes de celebrar.</p>
+          <p>E irme cuando me lo pidan los votos.</p>
+        </blockquote>
+      </div>
+      <div class="eh-papeleta" id="ehPapeleta">
+        <h3>Y lo que preguntan</h3>
+        <p class="eh-papeleta__pregunta">
+          ¿Quiere que su país, con su bandera, su gobierno y su nombre, se una a los otros, para que
+          nadie nacido en uno sea extranjero en los demás?
+        </p>
+        <div class="eh-papeleta__opciones">
+          <button type="button" data-voto="si" aria-pressed="false">Sí</button>
+          <button type="button" data-voto="no" aria-pressed="false">No</button>
+        </div>
+        <p class="eh-papeleta__dice" id="ehDice" aria-live="polite">Es la papeleta de la película. Lo que marques no se guarda ni se envía.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="eh-seccion" id="personajes">
+    <div class="eh-limite">
+      <h2>Quién es quién</h2>
+      <ol class="eh-claves eh-claves--personas" id="ehPersonajes"></ol>
+    </div>
+  </section>
+
+  <section class="eh-seccion eh-noche" id="aliados">
+    <div class="eh-limite">
+      <h2>Un aliado en cada país</h2>
+      <p class="eh-plomo" style="margin-bottom:2rem">
+        Ninguno es político. Son una panadera, un guardaparques, una jueza jubilada. Cada uno tiene
+        que ganar la pregunta en su propia tierra.
+      </p>
+      <ul class="eh-aliados" id="ehAliados"></ul>
+      <p class="eh-cine__nota" id="ehNotaPaisajes"></p>
+    </div>
+  </section>
+
+  <section class="eh-seccion" id="en-que-va">
+    <div class="eh-limite">
+      <h2>En qué va</h2>
+      <dl class="eh-duplas">
+        <div><dt>El guion</dt><dd>Hay una primera versión completa, de 66 escenas.</dd></div>
+        <div><dt>El avance</dt><dd>Ochenta segundos hechos por computador. Está para descargar en <a href="redes.html#materiales">Redes y materiales</a>.</dd></div>
+        <div><dt>El reparto</dt><dd>Todavía no hay actores. Las voces del avance son sintéticas.</dd></div>
+        <div><dt>El estreno</dt><dd>No tiene fecha. Cuando la tenga, estará en esta página.</dd></div>
+      </dl>
+      <p class="eh-tenue" style="max-width:76ch;margin-top:2rem">
+        Es una historia de ficción: los personajes, la red social Eco y los cargos públicos que
+        aparecen son inventados. Son reales los hechos que se nombran: el Congreso de Panamá de
+        1826, las pruebas de lectura con que se les impidió votar a los ciudadanos negros en el sur
+        de Estados Unidos, las consultas sobre el estatus de Puerto Rico y el referendo prometido
+        al Sáhara Occidental.
+      </p>
+    </div>
+  </section>
+
+  <section class="eh-seccion eh-rojo">
+    <div class="eh-limite">
+      <h2 style="max-width:20ch">La de verdad empieza por tu barrio</h2>
+      <p class="eh-plomo" style="margin-bottom:1.6rem">
+        En la película son veinticuatro. Aquí se empieza por un concejo municipal, con vecinos que
+        firman y votan.
+      </p>
+      <a class="eh-boton eh-boton--fuerte eh-boton--g" href="inscripcion.html">Inscribirme</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="activos/js/config.js"></script>
+<script src="activos/js/bandera.js"></script>
+<script src="activos/js/naciones.js"></script>
+<script src="activos/js/banderas.js"></script>
+<script src="activos/js/contenido.js"></script>
+<script src="activos/js/reputacion.js"></script>
+<script src="activos/js/datos.js"></script>
+<script src="activos/js/redes.js"></script>
+<script src="activos/js/cine.js"></script>
+<script src="activos/js/cascaron.js"></script>
+<script src="activos/js/p-pelicula.js"></script>
+</body>
+</html>

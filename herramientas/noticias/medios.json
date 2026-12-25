@@ -1,0 +1,1668 @@
+[
+ {
+  "id": "20minutos",
+  "nombre": "20minutos",
+  "pais": "espana",
+  "feeds": [
+   "https://www.20minutos.es/rss/nacional/"
+  ],
+  "sitio": "20minutos.es",
+  "sesgo": "ci",
+  "dueno": "Grupo Henneo",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha específica en MBFC/AllSides. Ground News: Center, factualidad Very High; diario gratuito de centro con matiz progresista. Confianza baja por falta de fuente MBFC/AllSides."
+ },
+ {
+  "id": "abc",
+  "nombre": "ABC",
+  "pais": "espana",
+  "feeds": [
+   "https://www.abc.es/rss/2.0/portada/"
+  ],
+  "secciones": [
+   "https://www.abc.es/rss/2.0/cultura/",
+   "https://www.abc.es/rss/2.0/internacional/",
+   "https://www.abc.es/rss/2.0/historia/"
+  ],
+  "sitio": "https://www.abc.es",
+  "sesgo": "der",
+  "dueno": "Grupo Vocento",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "casamerica",
+  "nombre": "Casa de América",
+  "pais": "espana",
+  "feeds": [
+   "https://www.casamerica.es/rss.xml"
+  ],
+  "sitio": "https://www.casamerica.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "despertaferro",
+  "nombre": "Desperta Ferro",
+  "pais": "espana",
+  "feeds": [
+   "https://www.despertaferro-ediciones.com/feed/"
+  ],
+  "sitio": "https://www.despertaferro-ediciones.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elconfidencial",
+  "nombre": "El Confidencial",
+  "pais": "espana",
+  "feeds": [
+   "https://rss.elconfidencial.com/espana/"
+  ],
+  "sitio": "elconfidencial.com",
+  "sesgo": "cd",
+  "dueno": "Titania Compañía Editorial, S.L.",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha específica en MBFC/AllSides (no localizada jul-2026). Ground News lo sitúa en el Centro con factualidad alta; Wikipedia lo describe de orientación liberal, con ligera inclinación económica de centro-derecha. Confianza baja por falta de fuente MBFC/AllSides."
+ },
+ {
+  "id": "eldebate",
+  "nombre": "El Debate",
+  "pais": "espana",
+  "feeds": [
+   "https://www.eldebate.com/rss/home.xml"
+  ],
+  "secciones": [
+   "https://www.eldebate.com/rss/historia.xml"
+  ],
+  "sitio": "https://www.eldebate.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elespanol",
+  "nombre": "El Español",
+  "pais": "espana",
+  "feeds": [
+   "https://www.elespanol.com/rss/"
+  ],
+  "secciones": [
+   "https://www.elespanol.com/rss/el-cultural/"
+  ],
+  "sitio": "https://www.elespanol.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elfarodeceuta",
+  "nombre": "El Faro de Ceuta",
+  "pais": "espana",
+  "feeds": [
+   "https://elfarodeceuta.es/feed/"
+  ],
+  "sitio": "https://elfarodeceuta.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elfarodemelilla",
+  "nombre": "El Faro de Melilla",
+  "pais": "espana",
+  "feeds": [
+   "https://elfarodemelilla.es/feed/"
+  ],
+  "sitio": "https://elfarodemelilla.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elindependiente",
+  "nombre": "El Independiente",
+  "pais": "espana",
+  "feeds": [
+   "https://www.elindependiente.com/feed/"
+  ],
+  "sitio": "https://www.elindependiente.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elmundo",
+  "nombre": "El Mundo",
+  "pais": "espana",
+  "feeds": [
+   "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"
+  ],
+  "secciones": [
+   "https://e00-elmundo.uecdn.es/elmundo/rss/internacional.xml",
+   "https://e00-elmundo.uecdn.es/elmundo/rss/cultura.xml"
+  ],
+  "sitio": "https://www.elmundo.es",
+  "sesgo": "cd",
+  "dueno": "Unidad Editorial (RCS, Italia)",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "elordenmundial",
+  "nombre": "El Orden Mundial",
+  "pais": "espana",
+  "feeds": [
+   "https://elordenmundial.com/feed/"
+  ],
+  "sitio": "https://elordenmundial.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elpais",
+  "nombre": "El País",
+  "pais": "espana",
+  "feeds": [
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"
+  ],
+  "secciones": [
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada",
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada",
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada",
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada",
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/mexico/portada",
+   "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/us/portada"
+  ],
+  "sitio": "https://elpais.com",
+  "sesgo": "izq",
+  "dueno": "Grupo PRISA",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "eldiario",
+  "nombre": "elDiario.es",
+  "pais": "espana",
+  "feeds": [
+   "https://www.eldiario.es/rss/"
+  ],
+  "sitio": "https://www.eldiario.es",
+  "sesgo": "izq",
+  "dueno": "Socios y redacción",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "europapress",
+  "nombre": "Europa Press",
+  "pais": "espana",
+  "feeds": [
+   "https://www.europapress.es/rss/rss.aspx"
+  ],
+  "sitio": "europapress.es",
+  "sesgo": "centro",
+  "dueno": "Familia Martín de Cabiedes",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check: Least Biased, factual reporting High (verificado jul-2026). Agencia de noticias de tono neutro."
+ },
+ {
+  "id": "europasur",
+  "nombre": "Europa Sur",
+  "pais": "espana",
+  "feeds": [
+   "https://www.europasur.es/rss/"
+  ],
+  "sitio": "https://www.europasur.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "fundacioncarolina",
+  "nombre": "Fundación Carolina",
+  "pais": "espana",
+  "feeds": [
+   "https://www.fundacioncarolina.es/feed/"
+  ],
+  "sitio": "https://www.fundacioncarolina.es",
+  "sesgo": "institucional",
+  "dueno": "Estado español"
+ },
+ {
+  "id": "fundeu",
+  "nombre": "FundéuRAE",
+  "pais": "espana",
+  "feeds": [
+   "https://www.fundeu.es/feed/"
+  ],
+  "sitio": "https://www.fundeu.es",
+  "sesgo": "institucional"
+ },
+ {
+  "id": "cervantes",
+  "nombre": "Instituto Cervantes",
+  "pais": "espana",
+  "feeds": [
+   "https://cervantes.org/es/rss.xml"
+  ],
+  "sitio": "https://cervantes.org",
+  "sesgo": "institucional",
+  "dueno": "Estado español"
+ },
+ {
+  "id": "lagaceta",
+  "nombre": "La Gaceta de la Iberosfera",
+  "pais": "espana",
+  "feeds": [
+   "https://gaceta.es/feed/"
+  ],
+  "sitio": "https://gaceta.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "lavanguardia",
+  "nombre": "La Vanguardia",
+  "pais": "espana",
+  "feeds": [
+   "https://www.lavanguardia.com/rss/home.xml"
+  ],
+  "secciones": [
+   "https://www.lavanguardia.com/rss/cultura.xml",
+   "https://www.lavanguardia.com/rss/internacional.xml"
+  ],
+  "sitio": "lavanguardia.com",
+  "sesgo": "izq",
+  "dueno": "Grupo Godó",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check: Left-Center, factual reporting High (verificado jul-2026). Diario catalán histórico, línea editorial moderada."
+ },
+ {
+  "id": "lasexta",
+  "nombre": "laSexta",
+  "pais": "espana",
+  "feeds": [
+   "https://www.lasexta.com/rss/348128.xml"
+  ],
+  "sitio": "lasexta.com",
+  "sesgo": "izq",
+  "dueno": "Atresmedia Corporación",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha en MBFC/AllSides. Pew Research (polarización mediática en España): es el medio de referencia de los votantes de izquierda; sus programas de actualidad (Al Rojo Vivo, El Intermedio, laSexta Noticias) tienen tono progresista. Confianza baja por falta de fuente de rating de sesgo."
+ },
+ {
+  "id": "malditaes",
+  "nombre": "Maldita.es",
+  "pais": "espana",
+  "feeds": [
+   "https://maldita.es/feed"
+  ],
+  "sitio": "https://maldita.es",
+  "sesgo": "centro",
+  "dueno": "Fundacion Maldita.es",
+  "cred": "alta",
+  "fuenteSesgo": "Signatario verificado de la IFCN y miembro de EDMO/EFCSN; MBFC lo clasifica como Least Biased/Pro-fact. Sectores de la derecha espanola le atribuyen sesgo izquierdo (no acreditado por clasificadores)"
+ },
+ {
+  "id": "rae",
+  "nombre": "Real Academia Española",
+  "pais": "espana",
+  "feeds": [
+   "https://www.rae.es/rss.xml"
+  ],
+  "sitio": "https://www.rae.es",
+  "sesgo": "institucional",
+  "dueno": "Real Academia Española"
+ },
+ {
+  "id": "elcano",
+  "nombre": "Real Instituto Elcano",
+  "pais": "espana",
+  "feeds": [
+   "https://www.realinstitutoelcano.org/feed/"
+  ],
+  "sitio": "https://www.realinstitutoelcano.org",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "rtve",
+  "nombre": "RTVE",
+  "pais": "espana",
+  "feeds": [
+   "https://api2.rtve.es/rss/temas_noticias.xml"
+  ],
+  "sitio": "rtve.es",
+  "sesgo": "estatal",
+  "dueno": "Estado español",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha en MBFC/AllSides. Radiotelevisión pública; oficialmente neutral, pero el sesgo percibido varía según el gobierno de turno (crítica recurrente sobre su independencia editorial). Confianza baja por falta de fuente."
+ },
+ {
+  "id": "theconversation-es",
+  "nombre": "The Conversation (español)",
+  "pais": "espana",
+  "feeds": [
+   "https://theconversation.com/es/articles.atom"
+  ],
+  "sitio": "https://theconversation.com/es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "zenda",
+  "nombre": "Zenda",
+  "pais": "espana",
+  "feeds": [
+   "https://www.zendalibros.com/feed/"
+  ],
+  "sitio": "https://www.zendalibros.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "aristeguinotic",
+  "nombre": "Aristegui Noticias",
+  "pais": "mexico",
+  "feeds": [
+   "https://feeds.feedburner.com/aristeguinoticias"
+  ],
+  "sitio": "https://aristeguinoticias.com",
+  "sesgo": "izq",
+  "dueno": "Carmen Aristegui",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha publicada verificable en Media Bias/Fact Check ni AllSides. Valoración editorial propia como centro-izquierda, muy identificada con la línea crítica de Carmen Aristegui. Confianza baja."
+ },
+ {
+  "id": "eleconomista-mx",
+  "nombre": "El Economista",
+  "pais": "mexico",
+  "feeds": [
+   "https://www.eleconomista.com.mx/rss/ultimas-noticias"
+  ],
+  "sitio": "https://www.eleconomista.com.mx",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elfinanciero",
+  "nombre": "El Financiero",
+  "pais": "mexico",
+  "feeds": [
+   "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.elfinanciero.com.mx",
+  "sesgo": "der",
+  "dueno": "Grupo Multimedia Lauman, S.A.P.I. de C.V., controlado por Ma",
+  "cred": "media",
+  "fuenteSesgo": "Media Bias/Fact Check lo clasifica como Right-Center (selección de historias alineada moderadamente a la derecha, línea promercado y cobertura crítica del gobierno de AMLO). Factualidad 'Mostly Factual' por prácticas de sourcing débiles. Verificado en MBFC."
+ },
+ {
+  "id": "elsoldemexico",
+  "nombre": "El Sol de México",
+  "pais": "mexico",
+  "feeds": [
+   "https://www.elsoldemexico.com.mx/rss.xml"
+  ],
+  "sitio": "https://www.elsoldemexico.com.mx",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "eluniversal",
+  "nombre": "El Universal (Mx)",
+  "pais": "mexico",
+  "feeds": [
+   "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.eluniversal.com.mx",
+  "sesgo": "centro",
+  "dueno": "Compañía Periodística Nacional",
+  "cred": "media",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "lajornada",
+  "nombre": "La Jornada",
+  "pais": "mexico",
+  "feeds": [
+   "https://www.jornada.com.mx/rss/edicion.xml"
+  ],
+  "sitio": "https://www.jornada.com.mx",
+  "sesgo": "izq",
+  "dueno": "Cooperativa (DEMOS)",
+  "cred": "media",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "letraslibres",
+  "nombre": "Letras Libres",
+  "pais": "mexico",
+  "feeds": [
+   "https://letraslibres.com/feed/"
+  ],
+  "sitio": "https://letraslibres.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "reforma",
+  "nombre": "Reforma",
+  "pais": "mexico",
+  "feeds": [
+   "https://www.reforma.com/rss/portada.xml"
+  ],
+  "sitio": "https://www.reforma.com",
+  "sesgo": "der",
+  "dueno": "Grupo Reforma",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check lo clasifica como Right-Center (derecha moderada) con factualidad alta (buen sourcing y registro limpio de verificaciones). Verificado en MBFC."
+ },
+ {
+  "id": "lahora-gt",
+  "nombre": "La Hora",
+  "pais": "guatemala",
+  "feeds": [
+   "https://lahora.gt/feed/"
+  ],
+  "sitio": "https://lahora.gt",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "prensacomunitaria",
+  "nombre": "Prensa Comunitaria",
+  "pais": "guatemala",
+  "feeds": [
+   "https://prensacomunitaria.org/feed/"
+  ],
+  "sitio": "https://prensacomunitaria.org",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "prensalibre",
+  "nombre": "Prensa Libre",
+  "pais": "guatemala",
+  "feeds": [
+   "https://www.prensalibre.com/feed/"
+  ],
+  "sitio": "https://www.prensalibre.com",
+  "sesgo": "der",
+  "dueno": "Prensa Libre, S.A. / Grupo Prensa Libre",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado formalmente por AllSides ni MBFC; valoración editorial propia (línea de establishment empresarial, centro a centro-derecha). Confianza baja."
+ },
+ {
+  "id": "criterio-hn",
+  "nombre": "Criterio",
+  "pais": "honduras",
+  "feeds": [
+   "https://criterio.hn/feed/"
+  ],
+  "sitio": "https://criterio.hn",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elheraldo-hn",
+  "nombre": "El Heraldo",
+  "pais": "honduras",
+  "feeds": [
+   "https://www.elheraldo.hn/rss/honduras.xml"
+  ],
+  "sitio": "https://www.elheraldo.hn",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "laprensa-hn",
+  "nombre": "La Prensa",
+  "pais": "honduras",
+  "feeds": [
+   "https://www.laprensa.hn/rss/honduras.xml"
+  ],
+  "sitio": "https://www.laprensa.hn",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "procesodigital",
+  "nombre": "Proceso Digital",
+  "pais": "honduras",
+  "feeds": [
+   "https://proceso.hn/feed/"
+  ],
+  "sitio": "https://proceso.hn",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "colatino",
+  "nombre": "Diario Co Latino",
+  "pais": "el-salvador",
+  "feeds": [
+   "https://www.diariocolatino.com/feed/"
+  ],
+  "sitio": "https://www.diariocolatino.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elsalvadorcom",
+  "nombre": "El Diario de Hoy",
+  "pais": "el-salvador",
+  "feeds": [
+   "https://www.elsalvador.com/feed/"
+  ],
+  "sitio": "https://www.elsalvador.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "gatoencerrado",
+  "nombre": "GatoEncerrado",
+  "pais": "el-salvador",
+  "feeds": [
+   "https://gatoencerrado.news/feed/"
+  ],
+  "sitio": "https://gatoencerrado.news",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "confidencial-ni",
+  "nombre": "Confidencial",
+  "pais": "nicaragua",
+  "feeds": [
+   "https://confidencial.digital/feed/"
+  ],
+  "sitio": "https://confidencial.digital",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "despacho505",
+  "nombre": "Despacho 505",
+  "pais": "nicaragua",
+  "feeds": [
+   "https://www.despacho505.com/feed/"
+  ],
+  "sitio": "https://www.despacho505.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "divergentes",
+  "nombre": "Divergentes",
+  "pais": "nicaragua",
+  "feeds": [
+   "https://www.divergentes.com/feed/"
+  ],
+  "sitio": "https://www.divergentes.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "nicaraguainvestiga",
+  "nombre": "Nicaragua Investiga",
+  "pais": "nicaragua",
+  "feeds": [
+   "https://nicaraguainvestiga.com/feed/"
+  ],
+  "sitio": "https://nicaraguainvestiga.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "delfino",
+  "nombre": "Delfino",
+  "pais": "costa-rica",
+  "feeds": [
+   "https://delfino.cr/feed"
+  ],
+  "sitio": "https://delfino.cr",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elmundo-cr",
+  "nombre": "El Mundo CR",
+  "pais": "costa-rica",
+  "feeds": [
+   "https://elmundo.cr/feed/"
+  ],
+  "sitio": "https://elmundo.cr",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "lanacioncostar",
+  "nombre": "La Nación",
+  "pais": "costa-rica",
+  "feeds": [
+   "https://www.nacion.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.nacion.com",
+  "sesgo": "der",
+  "dueno": "La Nación S.A.",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado formalmente por AllSides/MBFC; valoración editorial propia (diario de referencia, línea promercado, centro-derecha). Confianza baja. NOTA: es distinto de La Nación (Argentina)."
+ },
+ {
+  "id": "semanariouniversidad",
+  "nombre": "Semanario Universidad",
+  "pais": "costa-rica",
+  "feeds": [
+   "https://semanariouniversidad.com/feed/"
+  ],
+  "sitio": "https://semanariouniversidad.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "laprensapanama",
+  "nombre": "La Prensa",
+  "pais": "panama",
+  "feeds": [
+   "https://www.prensa.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.prensa.com",
+  "sesgo": "der",
+  "dueno": "Corporación La Prensa, S.A.",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado formalmente por AllSides/MBFC; valoración editorial propia (línea anticorrupción, centro). Confianza baja."
+ },
+ {
+  "id": "panamaamerica",
+  "nombre": "Panamá América",
+  "pais": "panama",
+  "feeds": [
+   "https://www.panamaamerica.com.pa/rss.xml"
+  ],
+  "sitio": "https://www.panamaamerica.com.pa",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "telemetro",
+  "nombre": "Telemetro",
+  "pais": "panama",
+  "feeds": [
+   "https://www.telemetro.com/rss/pages/home.xml"
+  ],
+  "sitio": "https://www.telemetro.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "14ymedio",
+  "nombre": "14ymedio",
+  "pais": "cuba",
+  "feeds": [
+   "https://www.14ymedio.com/rss/"
+  ],
+  "sitio": "https://www.14ymedio.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "cibercuba",
+  "nombre": "CiberCuba",
+  "pais": "cuba",
+  "feeds": [
+   "https://www.cibercuba.com/rss.xml"
+  ],
+  "sitio": "https://www.cibercuba.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "cubadebate",
+  "nombre": "Cubadebate",
+  "pais": "cuba",
+  "feeds": [
+   "http://www.cubadebate.cu/feed/"
+  ],
+  "sitio": "http://www.cubadebate.cu",
+  "sesgo": "estatal",
+  "dueno": "Estado cubano"
+ },
+ {
+  "id": "diariodecuba",
+  "nombre": "Diario de Cuba",
+  "pais": "cuba",
+  "feeds": [
+   "https://diariodecuba.com/rss.xml"
+  ],
+  "sitio": "https://diariodecuba.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "eltoque",
+  "nombre": "elTOQUE",
+  "pais": "cuba",
+  "feeds": [
+   "https://eltoque.com/feed"
+  ],
+  "sitio": "https://eltoque.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "granma",
+  "nombre": "Granma",
+  "pais": "cuba",
+  "feeds": [
+   "https://www.granma.cu/feed"
+  ],
+  "sitio": "https://www.granma.cu",
+  "sesgo": "estatal",
+  "dueno": "Partido Comunista de Cuba"
+ },
+ {
+  "id": "oncuba",
+  "nombre": "OnCuba",
+  "pais": "cuba",
+  "feeds": [
+   "https://oncubanews.com/feed/"
+  ],
+  "sitio": "https://oncubanews.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "diariolibre",
+  "nombre": "Diario Libre",
+  "pais": "republica-dominicana",
+  "feeds": [
+   "https://www.diariolibre.com/rss/portada.xml"
+  ],
+  "sitio": "https://www.diariolibre.com",
+  "sesgo": "der",
+  "dueno": "Grupo Diario Libre",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado formalmente por AllSides/MBFC; valoración editorial propia (centro a centro-derecha, promercado). Confianza baja."
+ },
+ {
+  "id": "eldia-do",
+  "nombre": "El Día",
+  "pais": "republica-dominicana",
+  "feeds": [
+   "https://eldia.com.do/feed/"
+  ],
+  "sitio": "https://eldia.com.do",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elnuevodiario-do",
+  "nombre": "El Nuevo Diario",
+  "pais": "republica-dominicana",
+  "feeds": [
+   "https://elnuevodiario.com.do/feed/"
+  ],
+  "sitio": "https://elnuevodiario.com.do",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "n-digital",
+  "nombre": "N Digital",
+  "pais": "republica-dominicana",
+  "feeds": [
+   "https://n.com.do/feed/"
+  ],
+  "sitio": "https://n.com.do",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "cronicauno",
+  "nombre": "Crónica Uno",
+  "pais": "venezuela",
+  "feeds": [
+   "https://cronica.uno/feed/"
+  ],
+  "sitio": "https://cronica.uno",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elnacional",
+  "nombre": "El Nacional",
+  "pais": "venezuela",
+  "feeds": [
+   "https://www.elnacional.com/feed/"
+  ],
+  "sitio": "https://www.elnacional.com",
+  "sesgo": "cd",
+  "dueno": "Familia Otero",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Evaluacion propia por trayectoria editorial (escala -5 izq a +5 der): diario opositor liberal-democratico y promercado desde la era Chavez. Confianza baja."
+ },
+ {
+  "id": "elpitazo",
+  "nombre": "El Pitazo",
+  "pais": "venezuela",
+  "feeds": [
+   "https://elpitazo.net/feed/"
+  ],
+  "sitio": "https://elpitazo.net",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "runrunes",
+  "nombre": "Runrunes",
+  "pais": "venezuela",
+  "feeds": [
+   "https://runrun.es/feed/"
+  ],
+  "sitio": "https://runrun.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "talcual",
+  "nombre": "TalCual",
+  "pais": "venezuela",
+  "feeds": [
+   "https://talcualdigital.com/feed/"
+  ],
+  "sitio": "https://talcualdigital.com",
+  "sesgo": "ci",
+  "dueno": "Fundado por Teodoro Petkoff",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Evaluacion propia (escala -5 a +5): raiz socialdemocrata/izquierda critica de su fundador Teodoro Petkoff, hoy medio opositor. Confianza baja."
+ },
+ {
+  "id": "caracolradio",
+  "nombre": "Caracol Radio",
+  "pais": "colombia",
+  "feeds": [
+   "https://caracol.com.co/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://caracol.com.co",
+  "sesgo": "centro",
+  "dueno": "Grupo PRISA (Union Radio), Espana",
+  "cred": "media",
+  "fuenteSesgo": "Sin fuente verificable de terceros dedicada (MBFC no la clasifica)"
+ },
+ {
+  "id": "elcolombiano",
+  "nombre": "El Colombiano",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.elcolombiano.com/rss/inicio.xml"
+  ],
+  "sitio": "https://www.elcolombiano.com",
+  "sesgo": "der",
+  "dueno": "Familia Gomez Hernandez (El Colombiano S.A.)",
+  "cred": "media",
+  "fuenteSesgo": "Sin fuente verificable de terceros (MBFC/AllSides no lo clasifican); tradicion conservadora documentada (historia editorial / Wikipedia)"
+ },
+ {
+  "id": "elheraldo",
+  "nombre": "El Heraldo",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.elheraldo.co/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.elheraldo.co",
+  "sesgo": "centro",
+  "dueno": "Editorial El Heraldo S.A. — tres familias barranquilleras: P",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Wikipedia describe alineacion historica de centro-izquierda/liberal; en la practica es diario regional de establecimiento del Caribe. Confianza baja."
+ },
+ {
+  "id": "elnuevosiglo",
+  "nombre": "El Nuevo Siglo",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.elnuevosiglo.com.co/rss.xml"
+  ],
+  "sitio": "https://www.elnuevosiglo.com.co",
+  "sesgo": "der",
+  "dueno": "Editorial La Unidad S.A.",
+  "cred": "alta",
+  "fuenteSesgo": "Historia editorial conservadora bien documentada (Partido Conservador)"
+ },
+ {
+  "id": "elpaiscali",
+  "nombre": "El Pais",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.elpais.com.co/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.elpais.com.co",
+  "sesgo": "cd",
+  "dueno": "Fundado por la familia Lloreda Caicedo. En enero 2023 adquir",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Bajo la familia fundadora Lloreda tuvo linea conservadora y del establecimiento del Valle del Cauca. Confianza baja."
+ },
+ {
+  "id": "eltiempo",
+  "nombre": "El Tiempo",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.eltiempo.com/rss/colombia.xml"
+  ],
+  "secciones": [
+   "https://www.eltiempo.com/rss/mundo.xml",
+   "https://www.eltiempo.com/rss/politica.xml",
+   "https://www.eltiempo.com/rss/cultura.xml"
+  ],
+  "sitio": "https://www.eltiempo.com",
+  "sesgo": "cd",
+  "dueno": "Grupo económico (Luis C. Sarmiento)",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "eluniversalx",
+  "nombre": "El Universal",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.eluniversal.com.co/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.eluniversal.com.co/",
+  "sesgo": "centro",
+  "dueno": "Editora del Mar S.A.",
+  "cred": "alta",
+  "fuenteSesgo": "Sin clasificación formal AllSides/MBFC; estimación editorial propia por trayectoria y propiedad."
+ },
+ {
+  "id": "lasillavacia",
+  "nombre": "La Silla Vacia",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.lasillavacia.com/feed/"
+  ],
+  "sitio": "https://www.lasillavacia.com",
+  "sesgo": "izq",
+  "dueno": "Independiente (fundado y dirigido por Juanita Leon)",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check (Left-Center, High) — verificado jul-2026"
+ },
+ {
+  "id": "las2orillas",
+  "nombre": "Las2orillas",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.las2orillas.co/feed/"
+  ],
+  "sitio": "https://www.las2orillas.co",
+  "sesgo": "ci",
+  "dueno": "Medio digital independiente fundado por los periodistas Gonz",
+  "cred": "mixta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Ampliamente percibido como plataforma de opinion y columnas de tendencia progresista/de centro-izquierda, pero sin clasificacion formal de ninguna fuente de referencia. Confianza baja."
+ },
+ {
+  "id": "portafolio",
+  "nombre": "Portafolio",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.portafolio.co/rss/economia.xml"
+  ],
+  "sitio": "https://www.portafolio.co",
+  "sesgo": "cd",
+  "dueno": "Casa Editorial El Tiempo",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado individualmente por AllSides ni MBFC. Diario de economia y negocios con enfoque editorial pro-mercado; su matriz El Tiempo es de establecimiento. Confianza baja."
+ },
+ {
+  "id": "semana",
+  "nombre": "Semana",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.semana.com",
+  "sesgo": "der",
+  "dueno": "Grupo Gilinski",
+  "cred": "media",
+  "fuenteSesgo": "Análisis académico"
+ },
+ {
+  "id": "vanguardia",
+  "nombre": "Vanguardia",
+  "pais": "colombia",
+  "feeds": [
+   "https://www.vanguardia.com/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.vanguardia.com",
+  "sesgo": "ci",
+  "dueno": "Galvis Ramirez y Cia S.A.S.",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Se llamo 'Vanguardia Liberal' hasta 2019 por su origen ligado al Partido Liberal (fundador Alejandro Galvis Galvis); alineacion historica de centro-izquierda liberal. Confianza baja."
+ },
+ {
+  "id": "elcomercio-ec",
+  "nombre": "El Comercio",
+  "pais": "ecuador",
+  "feeds": [
+   "https://www.elcomercio.com/feed/"
+  ],
+  "sitio": "https://www.elcomercio.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "eluniverso",
+  "nombre": "El Universo",
+  "pais": "ecuador",
+  "feeds": [
+   "https://www.eluniverso.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.eluniverso.com",
+  "sesgo": "der",
+  "dueno": "Familia Perez",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check (pagina dedicada, verificada): 'Right-Center', factual reporting 'High'. Linea conservadora/promercado con ejemplos de lenguaje editorial ligeramente a la derecha."
+ },
+ {
+  "id": "expreso-ec",
+  "nombre": "Expreso",
+  "pais": "ecuador",
+  "feeds": [
+   "https://www.expreso.ec/rss/actualidad.xml"
+  ],
+  "sitio": "https://www.expreso.ec",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "primicias",
+  "nombre": "Primicias",
+  "pais": "ecuador",
+  "feeds": [
+   "https://www.primicias.ec/rss/home.xml"
+  ],
+  "sitio": "https://www.primicias.ec",
+  "sesgo": "centro",
+  "dueno": "Empresa privada ecuatoriana",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Evaluacion propia (escala -5 a +5): nativo digital de referencia, tono informativo/economico sin militancia marcada. Confianza baja."
+ },
+ {
+  "id": "andina",
+  "nombre": "Andina",
+  "pais": "peru",
+  "feeds": [
+   "https://andina.pe/agencia/rss/3.xml"
+  ],
+  "sitio": "https://andina.pe",
+  "sesgo": "estatal",
+  "dueno": "Estado peruano"
+ },
+ {
+  "id": "elcomercio",
+  "nombre": "El Comercio",
+  "pais": "peru",
+  "feeds": [
+   "https://elcomercio.pe/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://elcomercio.pe",
+  "sesgo": "der",
+  "dueno": "Grupo El Comercio (familia Miro Quesada)",
+  "cred": "media",
+  "fuenteSesgo": "Sin fuente verificable de terceros (Ground News confirma que MBFC/AllSides/Ad Fontes no lo clasifican); alineacion conservadora/centro-derecha documentada (Wikipedia) y control del Grupo El Comercio (familia Miro Quesada)"
+ },
+ {
+  "id": "gestion-pe",
+  "nombre": "Gestión",
+  "pais": "peru",
+  "feeds": [
+   "https://gestion.pe/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://gestion.pe",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "idlreporteros",
+  "nombre": "IDL-Reporteros",
+  "pais": "peru",
+  "feeds": [
+   "https://www.idl-reporteros.pe/feed/"
+  ],
+  "sitio": "https://www.idl-reporteros.pe",
+  "sesgo": "ci",
+  "dueno": "Instituto de Defensa Legal",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Evaluacion propia (escala -5 a +5): unidad investigativa anticorrupcion, percibida como centro-izquierda por sus criticos (fujimorismo/derecha), pero sus investigaciones han alcanzado a figuras de todo el espectro. Confianza baja."
+ },
+ {
+  "id": "larepublica",
+  "nombre": "La Republica",
+  "pais": "peru",
+  "feeds": [
+   "https://larepublica.pe/rss/home.xml"
+  ],
+  "sitio": "https://larepublica.pe",
+  "sesgo": "izq",
+  "dueno": "Familia Mohme. Director del diario: Gustavo Mohme Seminario",
+  "cred": "alta",
+  "fuenteSesgo": "Sin pagina dedicada en AllSides ni MBFC, por lo que la confianza se fija en baja. Su linea de centro-izquierda esta documentada en Media Ownership Monitor Peru (RSF/OjoPublico) y Wikipedia; fue bastion opositor durante la dictadura de Fujimori."
+ },
+ {
+  "id": "rppnoticias",
+  "nombre": "RPP Noticias",
+  "pais": "peru",
+  "feeds": [
+   "https://rpp.pe/rss"
+  ],
+  "sitio": "https://rpp.pe",
+  "sesgo": "cd",
+  "dueno": "Familia Delgado Nachtigall",
+  "cred": "alta",
+  "fuenteSesgo": "No clasificado por AllSides ni MBFC. Evaluacion propia (escala -5 a +5): radioemisora informativa comercial de gran alcance, tono de establishment; algunos criticos la ubican de centro-derecha. Confianza baja."
+ },
+ {
+  "id": "brujuladigital",
+  "nombre": "Brújula Digital",
+  "pais": "bolivia",
+  "feeds": [
+   "https://www.brujuladigital.net/rss.xml"
+  ],
+  "sitio": "https://brujuladigital.net",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "eldeber",
+  "nombre": "El Deber",
+  "pais": "bolivia",
+  "feeds": [
+   "https://eldeber.com.bo/feed"
+  ],
+  "sitio": "https://eldeber.com.bo",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "eldiario-bo",
+  "nombre": "El Diario",
+  "pais": "bolivia",
+  "feeds": [
+   "https://www.eldiario.net/portal/feed/"
+  ],
+  "sitio": "https://www.eldiario.net",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "erbol",
+  "nombre": "Erbol",
+  "pais": "bolivia",
+  "feeds": [
+   "https://erbol.com.bo/rss.xml"
+  ],
+  "sitio": "https://erbol.com.bo",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "larazon-bo",
+  "nombre": "La Razón",
+  "pais": "bolivia",
+  "feeds": [
+   "https://www.la-razon.com/feed/"
+  ],
+  "sitio": "https://www.la-razon.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "lostiempos",
+  "nombre": "Los Tiempos",
+  "pais": "bolivia",
+  "feeds": [
+   "https://www.lostiempos.com/rss/ultimas"
+  ],
+  "sitio": "https://www.lostiempos.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "opinion-bo",
+  "nombre": "Opinión",
+  "pais": "bolivia",
+  "feeds": [
+   "https://www.opinion.com.bo/rss/"
+  ],
+  "sitio": "https://www.opinion.com.bo",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "biobio",
+  "nombre": "BioBioChile",
+  "pais": "chile",
+  "feeds": [
+   "https://feeds.feedburner.com/radiobiobio/NNeJ"
+  ],
+  "sitio": "https://www.biobiochile.cl",
+  "sesgo": "cd",
+  "dueno": "Familia Mosciatti Olivieri",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check: Right-Center, Mostly Factual (verificado jul-2026)"
+ },
+ {
+  "id": "ciper",
+  "nombre": "CIPER",
+  "pais": "chile",
+  "feeds": [
+   "https://www.ciperchile.cl/feed/"
+  ],
+  "sitio": "https://www.ciperchile.cl",
+  "sesgo": "ci",
+  "dueno": "Fundación CIPER",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha en AllSides/MBFC; ubicación centro-izquierda por caracterización periodística/académica de su agenda investigativa"
+ },
+ {
+  "id": "cooperativa",
+  "nombre": "Cooperativa",
+  "pais": "chile",
+  "feeds": [
+   "https://www.cooperativa.cl/noticias/site/tax/port/all/rss____1.xml"
+  ],
+  "sitio": "https://www.cooperativa.cl",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "latercera",
+  "nombre": "La Tercera",
+  "pais": "chile",
+  "feeds": [
+   "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.latercera.com",
+  "sesgo": "der",
+  "dueno": "Grupo Copesa",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check: Right-Center, High factual (verificado jul-2026)"
+ },
+ {
+  "id": "agenda-malvinas",
+  "nombre": "Agenda Malvinas",
+  "pais": "argentina",
+  "feeds": [
+   "https://agendamalvinas.com.ar/feed"
+  ],
+  "sitio": "https://agendamalvinas.com.ar",
+  "sesgo": "causa"
+ },
+ {
+  "id": "ambitofinancie",
+  "nombre": "Ámbito Financiero",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.ambito.com/rss/pages/ultimas-noticias.xml"
+  ],
+  "sitio": "https://www.ambito.com",
+  "sesgo": "centro",
+  "dueno": "Editorial AMFIN S.A.",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha AllSides/MBFC; 'mixto' por análisis de propiedad (giro promercado a pro-oficialista según la época)"
+ },
+ {
+  "id": "clarin",
+  "nombre": "Clarín",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.clarin.com/rss/lo-ultimo/"
+  ],
+  "secciones": [
+   "https://www.clarin.com/rss/mundo/",
+   "https://www.clarin.com/rss/politica/",
+   "https://www.clarin.com/rss/cultura/"
+  ],
+  "sitio": "https://www.clarin.com",
+  "sesgo": "cd",
+  "dueno": "Grupo Clarín",
+  "cred": "media",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "elcronista",
+  "nombre": "El Cronista",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.cronista.com/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.cronista.com",
+  "sesgo": "cd",
+  "dueno": "Grupo América",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha AllSides/MBFC; centro-derecha por su línea promercado/pro-negocios"
+ },
+ {
+  "id": "eldiarioar",
+  "nombre": "elDiarioAR",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.eldiarioar.com/rss/"
+  ],
+  "sitio": "https://www.eldiarioar.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "infobae",
+  "nombre": "Infobae",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.infobae.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "secciones": [
+   "https://www.infobae.com/arc/outboundfeeds/rss/category/america/?outputType=xml"
+  ],
+  "sitio": "https://www.infobae.com",
+  "sesgo": "cd",
+  "dueno": "Daniel Hadad",
+  "cred": "media",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "lanacion",
+  "nombre": "La Nacion",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.lanacion.com.ar/arc/outboundfeeds/rss/"
+  ],
+  "secciones": [
+   "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/politica/?outputType=xml",
+   "https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/el-mundo/?outputType=xml"
+  ],
+  "sitio": "https://www.lanacion.com.ar",
+  "sesgo": "der",
+  "dueno": "S.A. La Nacion (familias Mitre / Saguier)",
+  "cred": "alta",
+  "fuenteSesgo": "Media Bias/Fact Check (Right-Center 3.2, High) — verificado"
+ },
+ {
+  "id": "pagina12",
+  "nombre": "Pagina/12",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.pagina12.com.ar/arc/outboundfeeds/rss/"
+  ],
+  "sitio": "https://www.pagina12.com.ar",
+  "sesgo": "izq",
+  "dueno": "Grupo Octubre (Victor Santa Maria) desde 2016",
+  "cred": "media",
+  "fuenteSesgo": "Sin ficha MBFC dedicada; clasificacion academica (estudios de sesgo mediatico en Argentina) y Media Ownership Monitor: izquierda/progresista, afin al kirchnerismo"
+ },
+ {
+  "id": "perfil",
+  "nombre": "Perfil",
+  "pais": "argentina",
+  "feeds": [
+   "https://www.perfil.com/feed"
+  ],
+  "sitio": "https://www.perfil.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "abccolor",
+  "nombre": "ABC Color",
+  "pais": "paraguay",
+  "feeds": [
+   "https://www.abc.com.py/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.abc.com.py",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "ip-py",
+  "nombre": "Agencia IP",
+  "pais": "paraguay",
+  "feeds": [
+   "https://www.ip.gov.py/ip/feed/"
+  ],
+  "sitio": "https://www.ip.gov.py",
+  "sesgo": "estatal",
+  "dueno": "Estado paraguayo"
+ },
+ {
+  "id": "hoy-py",
+  "nombre": "Hoy",
+  "pais": "paraguay",
+  "feeds": [
+   "https://www.hoy.com.py/rss"
+  ],
+  "sitio": "https://www.hoy.com.py",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "lanacion-py",
+  "nombre": "La Nación",
+  "pais": "paraguay",
+  "feeds": [
+   "https://www.lanacion.com.py/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.lanacion.com.py",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elobservadorur",
+  "nombre": "El Observador",
+  "pais": "uruguay",
+  "feeds": [
+   "https://www.elobservador.com.uy/rss/pages/ultimo-momento.xml"
+  ],
+  "sitio": "https://www.elobservador.com.uy",
+  "sesgo": "der",
+  "dueno": "Grupo inversor liderado por Gerardo Werthein y Gabriel Hochb",
+  "cred": "alta",
+  "fuenteSesgo": "Sin ficha AllSides/MBFC; centro-derecha por su línea liberal en lo económico y pro-empresa"
+ },
+ {
+  "id": "ladiaria",
+  "nombre": "la diaria",
+  "pais": "uruguay",
+  "feeds": [
+   "https://ladiaria.com.uy/feeds/articulos/"
+  ],
+  "sitio": "https://ladiaria.com.uy",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "montevideo",
+  "nombre": "Montevideo Portal",
+  "pais": "uruguay",
+  "feeds": [
+   "https://www.montevideo.com.uy/anxml.aspx?59"
+  ],
+  "sitio": "https://www.montevideo.com.uy",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "subrayado",
+  "nombre": "Subrayado",
+  "pais": "uruguay",
+  "feeds": [
+   "https://www.subrayado.com.uy/rss/pages/home.xml"
+  ],
+  "sitio": "https://www.subrayado.com.uy",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "ahoraeg",
+  "nombre": "AhoraEG",
+  "pais": "guinea-ecuatorial",
+  "feeds": [
+   "https://ahoraeg.com/feed/"
+  ],
+  "sitio": "https://ahoraeg.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "diariorombe",
+  "nombre": "Diario Rombe",
+  "pais": "guinea-ecuatorial",
+  "feeds": [
+   "https://diariorombe.es/feed/"
+  ],
+  "sitio": "https://diariorombe.es",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "realeg",
+  "nombre": "Real Equatorial Guinea",
+  "pais": "guinea-ecuatorial",
+  "feeds": [
+   "https://realequatorialguinea.com/feed/"
+  ],
+  "sitio": "https://realequatorialguinea.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "cpipr",
+  "nombre": "Centro de Periodismo Investigativo",
+  "pais": "puerto-rico",
+  "feeds": [
+   "https://periodismoinvestigativo.com/feed/"
+  ],
+  "sitio": "https://periodismoinvestigativo.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "elnuevodia-pr",
+  "nombre": "El Nuevo Día",
+  "pais": "puerto-rico",
+  "feeds": [
+   "https://www.elnuevodia.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.elnuevodia.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "metro-pr",
+  "nombre": "Metro Puerto Rico",
+  "pais": "puerto-rico",
+  "feeds": [
+   "https://www.metro.pr/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.metro.pr",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "noticel",
+  "nombre": "NotiCel",
+  "pais": "puerto-rico",
+  "feeds": [
+   "https://www.noticel.com/rss"
+  ],
+  "sitio": "https://www.noticel.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "primerahora",
+  "nombre": "Primera Hora",
+  "pais": "puerto-rico",
+  "feeds": [
+   "https://www.primerahora.com/arc/outboundfeeds/rss/?outputType=xml"
+  ],
+  "sitio": "https://www.primerahora.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "contramutis",
+  "nombre": "Contramutis",
+  "pais": "sahara-occidental",
+  "feeds": [
+   "https://contramutis.wordpress.com/feed/"
+  ],
+  "sitio": "https://contramutis.wordpress.com",
+  "sesgo": "causa"
+ },
+ {
+  "id": "ecsaharaui",
+  "nombre": "ECSaharaui",
+  "pais": "sahara-occidental",
+  "feeds": [
+   "https://ecsaharaui.com/feed/"
+  ],
+  "sitio": "https://www.ecsaharaui.com",
+  "sesgo": "causa"
+ },
+ {
+  "id": "eldiariony",
+  "nombre": "El Diario NY",
+  "pais": "estados-unidos-hispano",
+  "feeds": [
+   "https://eldiariony.com/feed/"
+  ],
+  "sitio": "https://eldiariony.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "laopinion-us",
+  "nombre": "La Opinión",
+  "pais": "estados-unidos-hispano",
+  "feeds": [
+   "https://laopinion.com/feed/"
+  ],
+  "sitio": "https://laopinion.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "laraza",
+  "nombre": "La Raza",
+  "pais": "estados-unidos-hispano",
+  "feeds": [
+   "https://laraza.com/feed/"
+  ],
+  "sitio": "https://laraza.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "vozdeamerica",
+  "nombre": "Voz de América",
+  "pais": "estados-unidos-hispano",
+  "feeds": [
+   "https://www.vozdeamerica.com/api/"
+  ],
+  "sitio": "https://www.vozdeamerica.com",
+  "sesgo": "estatal",
+  "dueno": "Gobierno de EE. UU."
+ },
+ {
+  "id": "alianzapacifico",
+  "nombre": "Alianza del Pacífico",
+  "pais": "internacional",
+  "feeds": [
+   "https://alianzapacifico.net/feed/"
+  ],
+  "sitio": "https://alianzapacifico.net",
+  "sesgo": "institucional",
+  "dueno": "Alianza del Pacífico"
+ },
+ {
+  "id": "bbcmundo",
+  "nombre": "BBC Mundo",
+  "pais": "internacional",
+  "feeds": [
+   "https://feeds.bbci.co.uk/mundo/rss.xml"
+  ],
+  "sitio": "https://www.bbc.com/mundo",
+  "sesgo": "centro",
+  "dueno": "Público (Reino Unido)",
+  "cred": "alta",
+  "fuenteSesgo": "Hereda de BBC News (AllSides · MBFC)"
+ },
+ {
+  "id": "dw",
+  "nombre": "Deutsche Welle",
+  "pais": "internacional",
+  "feeds": [
+   "https://rss.dw.com/rdf/rss-sp-all"
+  ],
+  "sitio": "https://www.dw.com/es",
+  "sesgo": "centro",
+  "dueno": "Público (Alemania)",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "elcastellano",
+  "nombre": "El Castellano",
+  "pais": "internacional",
+  "feeds": [
+   "https://www.elcastellano.org/rss.xml"
+  ],
+  "sitio": "https://www.elcastellano.org",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "euronews",
+  "nombre": "Euronews",
+  "pais": "internacional",
+  "feeds": [
+   "https://es.euronews.com/rss"
+  ],
+  "sitio": "https://es.euronews.com",
+  "sesgo": "centro",
+  "dueno": "Alpac Capital (Portugal)",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "france24",
+  "nombre": "France 24",
+  "pais": "internacional",
+  "feeds": [
+   "https://www.france24.com/es/rss"
+  ],
+  "sitio": "https://www.france24.com/es",
+  "sesgo": "centro",
+  "dueno": "Público (Francia Médias Monde)",
+  "cred": "alta",
+  "fuenteSesgo": "MBFC"
+ },
+ {
+  "id": "latinoamerica21",
+  "nombre": "Latinoamérica21",
+  "pais": "internacional",
+  "feeds": [
+   "https://latinoamerica21.com/feed/"
+  ],
+  "sitio": "https://latinoamerica21.com",
+  "sesgo": "sin-clasificar"
+ },
+ {
+  "id": "mercosur",
+  "nombre": "MERCOSUR",
+  "pais": "internacional",
+  "feeds": [
+   "https://www.mercosur.int/feed/"
+  ],
+  "sitio": "https://www.mercosur.int",
+  "sesgo": "institucional",
+  "dueno": "MERCOSUR"
+ }
+]

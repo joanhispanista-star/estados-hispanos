@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los Estados Hispanos</title>
+<meta name="description" content="Un movimiento para que nadie nacido en un país hispano sea extranjero en los demás. Veinticuatro naciones, una estrella por cada una.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="activos/img/icono.svg">
+
+<!-- Tarjeta para WhatsApp, X y Facebook. La dirección de la imagen va completa
+     porque quien la pide es el servidor de ellos, no esta página. Si el sitio
+     se muda a su dominio propio, se cambia aquí. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Los Estados Hispanos">
+<meta property="og:title" content="Los Estados Hispanos">
+<meta property="og:description" content="Un movimiento para que nadie nacido en un país hispano sea extranjero en los demás. Una estrella por cada país.">
+<meta property="og:image" content="https://joanhispanista-star.github.io/estados-hispanos/activos/img/tarjeta.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="activos/css/hispano.css">
+</head>
+
+<body data-pagina="inicio" data-base="">
+<main id="ehPrincipal">
+
+  <!-- ================================================================
+       LA PORTADA: la bandera filmada, una frase y un botón
+       ================================================================ -->
+  <section class="eh-portada eh-noche" id="ehPortada">
+    <picture>
+      <source media="(max-aspect-ratio:4/5)" srcset="activos/img/bandera-m.webp">
+      <img src="activos/img/bandera.webp" width="1600" height="900" fetchpriority="high"
+           alt="La bandera del movimiento ondea al atardecer: campo rojo, aspa azul de Borgoña con borde blanco y veinticuatro estrellas">
+    </picture>
+    <div class="eh-limite eh-portada__caja">
+      <h1>Lo que nos une ya existe</h1>
+      <p class="eh-plomo">
+        Un movimiento para que nadie nacido en un país hispano sea extranjero en los demás.
+      </p>
+      <div class="eh-fila">
+        <a class="eh-boton eh-boton--fuerte eh-boton--g" href="inscripcion.html">Inscribirme</a>
+        <a class="eh-boton eh-boton--g" href="#pelicula">Ver el avance de la película</a>
+      </div>
+    </div>
+  </section>
+  <div class="eh-canto" style="--canto:var(--bg)"></div>
+
+  <!-- ================================================================
+       UNA ESTRELLA POR CADA PAÍS: la bandera se toca
+       ================================================================ -->
+  <section class="eh-seccion" id="bandera">
+    <div class="eh-limite">
+      <h2>Una estrella por cada país</h2>
+      <p class="eh-plomo">Toca una. En el cruce del aspa no hay ninguna, a propósito: nadie es el centro.</p>
+      <div class="eh-estrellas" id="ehEstrellas"></div>
+
+      <div class="eh-columnas" style="margin-top:3.4rem">
+        <div>
+          <h3>El aspa</h3>
+          <p>
+            Es la de Borgoña, con los nudos de las ramas cortadas. Ondeó durante tres siglos en
+            los puertos de América. Fue de un imperio; aquí no hay imperio, hay veinticuatro
+            estrellas del mismo tamaño.
+          </p>
+        </div>
+        <div>
+          <h3>Los colores</h3>
+          <p>
+            El azul, el rojo y el blanco son los de la bandera de Estados Unidos, donde viven
+            más de sesenta millones de hispanos. Vecinos y aliados.
+          </p>
+        </div>
+        <div>
+          <h3>Las demás banderas</h3>
+          <p>
+            No reemplaza a ninguna. Es la del movimiento: cada país conserva la suya, con su
+            gobierno y con su nombre.
+          </p>
+        </div>
+      </div>
+
+      <!-- La pregunta que se hace cualquiera al verla. Se contesta aquí, al lado de
+           la bandera, y no en una página legal. -->
+      <details class="eh-pregunta">
+        <summary>¿No se parece a la bandera confederada?</summary>
+        <p>
+          Sí, y es mejor decirlo que esquivarlo. Las dos llevan un aspa con estrellas. Aquella la
+          levantaron en 1861 unos estados que fueron a la guerra para conservar la esclavitud. El
+          aspa de esta es la de Borgoña, la que ondeó en los puertos de América, y dice lo
+          contrario: ningún país por encima de otro, y ninguna persona tampoco. Quien la levante
+          para lo de aquella no habla en nombre de este movimiento.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       LA PELÍCULA
+       ================================================================ -->
+  <section class="eh-seccion eh-noche" id="pelicula">
+    <div class="eh-limite">
+      <div class="eh-pelicula">
+        <h2>Las Américas</h2>
+        <div>
+          <p class="eh-plomo" style="margin-bottom:1.2rem">
+            Un intérprete de corte de San Antonio, Texas, se pone a leerle a la gente sus papeles
+            en vivo. Así empieza la película de cómo veinticuatro países se unieron por el voto.
+          </p>
+          <a class="eh-boton" href="pelicula.html">La historia y sus personajes</a>
+        </div>
+      </div>
+      <div class="eh-cine eh-cine--sangra" id="ehAvance"></div>
+      <p class="eh-cine__nota">
+        Es una película en camino: hay guion y este avance. Las imágenes y las voces están hechas
+        por computador; todavía no hay actores ni fecha de estreno.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       EL ARGUMENTO, y las cifras que lo sostienen
+       ================================================================ -->
+  <section class="eh-seccion">
+    <div class="eh-limite">
+      <h2 style="max-width:18ch">El argumento no es sentimental. Es de aduana.</h2>
+      <dl class="eh-cuentas" id="ehCifras" style="margin-top:2rem"></dl>
+      <details class="eh-pregunta">
+        <summary>De dónde sale cada cifra</summary>
+        <p id="ehMetodo"></p>
+      </details>
+
+      <div class="eh-columnas" style="margin-top:3.4rem">
+        <div>
+          <h3>El bolsillo</h3>
+          <p>
+            La Unión Europea hace consigo misma cerca del 60&nbsp;% de su comercio. América Latina
+            apenas ronda el 15&nbsp;%. No es un problema cultural: son aduanas, transporte y normas
+            incompatibles. Cada punto que suba ese porcentaje son fábricas aquí.
+          </p>
+        </div>
+        <div>
+          <h3>El pasaporte</h3>
+          <p>
+            Un europeo se muda de Lisboa a Berlín en un fin de semana. Un joven colombiano con
+            familia, lengua y título compatibles con México o España pierde dos años en trámites.
+          </p>
+        </div>
+        <div>
+          <h3>El tamaño</h3>
+          <p>
+            Ningún país hispano pesa solo en la mesa donde se deciden las reglas de la
+            inteligencia artificial, los minerales críticos o la deuda. Separados somos veinte que
+            compiten bajando salarios.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       EL GLOBO
+       ================================================================ -->
+  <section class="eh-seccion eh-noche" id="mapa">
+    <div class="eh-limite">
+      <h2>El mundo hispano, entero</h2>
+      <p class="eh-plomo" style="margin-bottom:1.6rem">
+        Gíralo con el dedo o con el ratón y toca un país, una ciudad o una disputa. Los límites
+        son los reales, también donde nadie se ha puesto de acuerdo.
+      </p>
+      <div class="eh-globo" id="ehMapa"></div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       NOTICIAS: lo último, y la puerta a la pestaña entera
+       ================================================================ -->
+  <section class="eh-seccion" id="noticias">
+    <div class="eh-limite">
+      <h2 style="margin-bottom:1.4rem">Lo último sobre lo que nos une</h2>
+      <div id="ehPortadaNoticias" class="eh-cargando">Leyendo los titulares…</div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       VECINOS Y ALIADOS
+       ================================================================ -->
+  <section class="eh-lamina eh-noche" id="aliados">
+    <div class="eh-estampa" data-paisaje="estados-unidos-hispano">
+      <img src="activos/img/paises/estados-unidos-hispano.webp" width="1280" height="800" loading="lazy" decoding="async"
+           alt="La bandera de Estados Unidos ante las mesas de Nuevo México">
+    </div>
+    <div class="eh-limite">
+      <div class="eh-lamina__texto">
+        <h2>Vecinos y aliados</h2>
+        <p class="eh-plomo">
+          Estados Unidos no es el enemigo: es parte de esta casa. Allí viven más de sesenta
+          millones de hispanos, y el español llegó antes que el inglés. La unión se hace con ellos.
+        </p>
+        <a class="eh-boton eh-boton--g" href="eeuu.html">La Hispanidad de Estados Unidos</a>
+        <p class="eh-tenue" style="margin:1.6rem 0 0">
+          Es la posición de este movimiento, que no representa a ningún gobierno ni tiene su
+          respaldo. Paisaje hecho por computador.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       LA PRESIDENCIA Y LAS ADHESIONES
+       ================================================================ -->
+  <section class="eh-seccion eh-seccion--franja" id="presidencia">
+    <div class="eh-limite">
+      <div class="eh-rejilla eh-rejilla--2" style="gap:2.6rem;align-items:start">
+        <div>
+          <h2 id="ehFundadorNombre" style="margin-bottom:.15em">Joan Ruiz</h2>
+          <p style="font-weight:600;color:var(--realce)">Preside el movimiento Los Estados Hispanos</p>
+          <div class="eh-prosa" id="ehSemblanza"></div>
+
+          <!-- Esta caja no es una advertencia legal escondida: es el encuadre
+               del cargo, y va arriba y a la vista. Un movimiento que explica
+               con precisión qué es su presidencia se blinda mejor que uno que
+               deja la ambigüedad trabajar a su favor. -->
+          <div class="eh-aviso eh-aviso--info">
+            <div>
+              <strong>Qué es esta presidencia.</strong> Es un cargo estatutario de una
+              asociación privada, como el de cualquier fundación o federación. Dirige el
+              movimiento que <em>propone</em> la unión hispana, y toda su fuerza viene de
+              quienes se adhieren voluntariamente. <b>No</b> ejerce función pública alguna,
+              <b>no</b> sustituye a ningún gobierno, <b>no</b> expide ni expedirá papeles
+              que sirvan ante ninguna autoridad, y <b>no</b> cobra impuestos ni tasas.
+              Es provisional hasta el Primer Congreso del movimiento, que elegirá su
+              dirección.
+            </div>
+          </div>
+        </div>
+
+        <div class="eh-tarjeta eh-tarjeta--fuerte">
+          <span class="eh-cifra__n" id="ehReconocimientos">0</span>
+          <span class="eh-cifra__u">hispanos se han adherido al movimiento</span>
+          <div class="eh-barra" style="margin-top:1.2rem"><i id="ehBarraRec" style="width:0%"></i></div>
+          <p class="eh-tenue" id="ehMetaRec" style="margin:.4rem 0 1.2rem"></p>
+          <div id="ehBotonRec"></div>
+          <p class="eh-tenue" style="margin-top:1rem">
+            Adherirse no cuesta nada y no obliga a nada. Tu nombre figura mientras tú
+            quieras: el día que pidas borrarlo, se borra de verdad y sin preguntas.
+          </p>
+          <div id="ehAvisoModo"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       POR DÓNDE ENTRAR
+       ================================================================ -->
+  <section class="eh-seccion">
+    <div class="eh-limite">
+      <h2>Por dónde entrar</h2>
+      <ul class="eh-renglones">
+        <li><a href="manifiesto.html"><b>El Manifiesto Hispano</b>
+          <span>Ocho secciones sobre por qué esto no es nostalgia sino aritmética. Si solo vas a leer una cosa, lee esta.</span></a></li>
+        <li><a href="plan.html"><b>El Gran Plan</b>
+          <span>Seis fases con fechas y metas que se pueden medir. Y las causas históricas, cada una con su vía jurídica real y su plazo honesto.</span></a></li>
+        <li><a href="partidos.html"><b>Partidos hermanos</b>
+          <span>Qué exige cada ley electoral para inscribir un partido y cuántos apoyos faltan donde de verdad se pueden contar.</span></a></li>
+        <li><a href="circulo.html"><b>Círculo de Emprendedores</b>
+          <span>Rutas reales para construir patrimonio desde un país hispano, con sus trampas dichas. Sin gurús y sin señales de inversión.</span></a></li>
+        <li><a href="escuela.html"><b>La Escuela</b>
+          <span>Diez lecciones, cuarenta y cinco preguntas y seis retos. ¿Sabes por qué hoy hablamos español?</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       LAS REDES: tres cosas que se pueden hacer hoy
+       ================================================================ -->
+  <section class="eh-seccion eh-seccion--apretada eh-seccion--franja">
+    <div class="eh-limite">
+      <h2>Se gana en las redes</h2>
+      <p class="eh-plomo">
+        La integración cultural ya ocurrió: la juventud hispana oye la misma música y sigue a los
+        mismos creadores en el mismo idioma. Falta que las instituciones se pongan al día.
+      </p>
+      <ul class="eh-renglones">
+        <li><a href="redes.html#difundir"><b>Comparte una cifra</b><span>Cinco frases listas, cada una con el sitio donde se comprueba.</span></a></li>
+        <li><a href="redes.html#materiales"><b>Ponte la bandera</b><span>La imagen para tu perfil y los videos para tus historias.</span></a></li>
+        <li><a href="redes.html#guiones"><b>Graba tu video</b><span>Ocho guiones, uno por red, para contarlos con tus palabras.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       EL CIERRE, en rojo: lo único que se pide
+       ================================================================ -->
+  <section class="eh-seccion eh-rojo">
+    <div class="eh-limite">
+      <h2 style="font-size:clamp(2.2rem,6vw,4.6rem);max-width:13ch">Quien lee esto ya es parte</h2>
+      <p class="eh-plomo" style="margin-bottom:1.8rem">
+        Inscribirse toma dos minutos, es gratis y se puede deshacer cuando quieras.
+      </p>
+      <a class="eh-boton eh-boton--fuerte eh-boton--g" href="inscripcion.html">Inscribirme</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="activos/js/config.js"></script>
+<script src="activos/js/bandera.js"></script>
+<script src="activos/js/naciones.js"></script>
+<script src="activos/js/banderas.js"></script>
+<script src="activos/js/contenido.js"></script>
+<script src="activos/js/reputacion.js"></script>
+<script src="activos/js/datos.js"></script>
+<script src="activos/js/redes.js"></script>
+<script src="activos/js/mapa.js"></script>
+<script src="activos/js/mundo.js"></script>
+<script src="activos/js/estados-eeuu.js"></script>
+<script src="activos/js/ciudades.js"></script>
+<script src="activos/js/causas.js"></script>
+<script src="activos/js/mares.js"></script>
+<script src="activos/js/disputas.js"></script>
+<script src="activos/js/rutas.js"></script>
+<script src="activos/js/contenido-mapa.js"></script>
+<script src="activos/js/retratos.js"></script>
+<script src="activos/js/cine.js"></script>
+<script src="activos/js/noticias.js"></script>
+<script src="activos/js/globo.js"></script>
+<script src="activos/js/cascaron.js"></script>
+<script src="activos/js/p-inicio.js"></script>
+</body>
+</html>
