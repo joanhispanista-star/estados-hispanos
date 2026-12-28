@@ -849,7 +849,8 @@ EH.MAPA_CONTENIDO = {
   "-58.40,-34.60": {
    "texto": "Hubo que fundarla dos veces: la de Pedro de Mendoza, en 1536, se abandonó en 1541 por hambre y por la resistencia indígena, y los caballos que dejaron allí se multiplicaron en la pampa. Juan de Garay la refundó en 1580. Durante dos siglos fue un puerto secundario que vivía del contrabando, porque la ley mandaba comerciar por Lima. En 1806 y 1807 invasiones británicas tomaron la ciudad y fueron expulsadas por milicias locales, sin ayuda de España: tres años después, el 25 de mayo de 1810, el cabildo abierto depuso al virrey.",
    "fuente": "INDEC (Argentina), Censo Nacional de Población, Hogares y Viviendas 2022; Archivo General de la Nación (Argentina), actas del Cabildo de Buenos Aires",
-   "fundacion": "1536 y refundada en 1580"
+   "fundacion": "1536 y refundada en 1580",
+   "batalla": "buenos-aires-1807"
   },
   "-6.22,36.53": {
    "texto": "En 1812, con la ciudad sitiada por el ejército francés y reducida a una isla, los diputados reunidos en Cádiz aprobaron la primera Constitución española. La firmaron también representantes americanos, y declaró españoles a los nacidos en América: por un momento el imperio intentó convertirse en nación. El sitio duró más de dos años y la ciudad no cayó. La Constitución fue abolida por Fernando VII en 1814, restaurada en 1820 y abolida otra vez en 1823, pero su texto se copió en Portugal, Nápoles y media Hispanoamérica.",
@@ -865,6 +866,7 @@ EH.MAPA_CONTENIDO = {
    "texto": "En marzo de 1741 el almirante Edward Vernon llegó con la mayor flota que había cruzado el Atlántico hasta entonces. Enfrente tenía a Blas de Lezo, un marino vasco que ya había perdido un ojo, una pierna y el uso de un brazo en combate. Londres acuñó medallas de victoria antes de que acabara la batalla: Vernon había enviado el parte por adelantado. Tras 67 días de sitio, la fiebre y las murallas lo obligaron a reembarcar. Lezo murió el 7 de septiembre de 1741, enfermo y desacreditado por el virrey Eslava, su rival.",
    "fuente": "Archivo General de Indias, expedientes del sitio de 1741; Real Academia de la Historia, Diccionario Biográfico Electrónico, entrada «Blas de Lezo y Olavarrieta»; DANE, Censo Nacional de Población y Vivienda 2018; UNESCO, expediente 285 (Puerto, fortalezas y conjunto monumental de Cartagena, 1984)",
    "fundacion": "Fundada en 1533",
+   "batalla": "cartagena-1741",
    "retrato": "blas-de-lezo"
   },
   "-83.93,9.87": {
@@ -1010,7 +1012,8 @@ EH.MAPA_CONTENIDO = {
   "-98.20,19.05": {
    "texto": "Puebla se fundó sin repartir indígenas entre encomenderos: era una ciudad de colonos españoles que debían trabajar la tierra ellos mismos, un experimento de la Audiencia para frenar el poder de los conquistadores. Salió bien y se volvió la segunda ciudad del virreinato, con talleres de loza de Talavera y la mayor producción de harina. El 5 de mayo de 1862 el ejército mexicano de Ignacio Zaragoza derrotó aquí a las tropas francesas, mucho mejor armadas; un año después los franceses volvieron y tomaron la ciudad tras dos meses de sitio.",
    "fuente": "INEGI, Censo de Población y Vivienda 2020; UNESCO, expediente 416 (Centro histórico de Puebla, 1987); INAH, archivo histórico",
-   "fundacion": "Fundada en 1531"
+   "fundacion": "Fundada en 1531",
+   "batalla": "puebla-1862"
   },
   "-78.50,-0.21": {
    "texto": "Quito no se fundó en un terreno vacío: era un centro inca importante y el general Rumiñahui la incendió en 1534 antes de que llegaran los españoles, para no entregarla. Sebastián de Benalcázar levantó la ciudad española sobre esas ruinas el 6 de diciembre de 1534. Dos siglos después, en 1736, llegó aquí la Misión Geodésica francesa de La Condamine con los oficiales españoles Jorge Juan y Antonio de Ulloa: midieron un arco de meridiano en el ecuador para saber la forma de la Tierra. Tardaron casi diez años.",
@@ -1360,7 +1363,8 @@ EH.MAPA_CONTENIDO = {
   "-87.22,30.42": {
    "texto": "En agosto de 1559, Tristán de Luna y Arellano entró en la bahía con once naves y unas 1.500 personas para fundar la primera ciudad europea permanente de lo que hoy es Estados Unidos. Cinco semanas después, el 19 de septiembre, un huracán hundió casi toda la flota con la comida aún en las bodegas. Vinieron el hambre y los motines, y en 1561 la Corona ordenó abandonarlo todo. No es leyenda: en la bahía se han localizado tres pecios de aquella flota (1992, 2006 y 2016) y en 2015 se identificó el campamento en tierra. Pensacola se refundó en 1698.",
    "fuente": "University of West Florida, proyectos arqueológicos Luna Settlement y Emanuel Point Shipwrecks; relaciones de la expedición de Tristán de Luna y Arellano, Archivo General de Indias.",
-   "fundacion": "asentamiento español en 1559, abandonado en 1561 y refundado en 1698"
+   "fundacion": "asentamiento español en 1559, abandonado en 1561 y refundado en 1698",
+   "batalla": "pensacola-1781"
   },
   "-90.04,30.00": {
    "texto": "España recibió Luisiana en 1762 y le costó cobrarla: los criollos franceses expulsaron al gobernador Antonio de Ulloa en 1768 y en 1769 Alejandro O'Reilly desembarcó con más de dos mil soldados y fusiló a cinco cabecillas. Pero lo que de verdad cambió la ciudad fue el fuego. El Viernes Santo 21 de marzo de 1788 ardieron 856 edificios, casi el casco entero, y en 1794 otros 212. Las ordenanzas españolas de reconstrucción impusieron ladrillo, teja y galerías, así que el llamado Barrio Francés es, piedra por piedra, español. El Cabildo y la catedral salen de ahí.",
@@ -1550,7 +1554,8 @@ EH.MAPA_CONTENIDO = {
   "-85.82,11.44": {
    "texto": "El istmo de Rivas, poco más de veinte kilómetros entre el lago Cocibolca y el Pacífico, fue atajo interoceánico: desde 1851 la compañía de Cornelius Vanderbilt cruzaba por aquí a los viajeros que iban a California. Ese negocio trajo al filibustero William Walker, derrotado en Rivas el 29 de junio de 1855. El 11 de abril de 1856, en la segunda batalla, sus hombres se atrincheraron en el mesón de Guerra; el maestro Enmanuel Mongalo y Rubio le prendió fuego bajo las balas y los obligó a salir. Walker terminó fusilado en Trujillo, Honduras, el 12 de septiembre de 1860.",
    "fuente": "Partes y documentos de la Guerra Nacional (1855-1857) recogidos por la Academia de Geografía e Historia de Nicaragua; registros de la Accessory Transit Company.",
-   "fundacion": "valle nicarao, erigido en villa española en 1717"
+   "fundacion": "valle nicarao, erigido en villa española en 1717",
+   "batalla": "rivas-1856"
   },
   "-88.04,15.78": {
    "texto": "La Corona construyó San Fernando de Omoa para que la plata de las minas de Tegucigalpa saliera escoltada y para frenar a los británicos de Belice y la Mosquitia: muros de piedra coralina, foso y la mayor obra militar de Centroamérica. No sirvió de mucho. El 16 de octubre de 1779, con unos 150 hombres entre soldados y marineros, los británicos la asaltaron y se la quedaron junto con la plata que esperaba embarque. La ocuparon apenas hasta finales de noviembre de ese año: las fiebres y el contraataque español los echaron de allí.",

@@ -137,6 +137,7 @@ EH.MEDALLAS = [
 EH.HISTORICOS = [
   {
     "id": "blas-de-lezo",
+    "batalla": "cartagena-1741",
     "nombre": "Blas de Lezo",
     "nombreCompleto": "Blas de Lezo y Olavarrieta",
     "anios": "1689-1741",

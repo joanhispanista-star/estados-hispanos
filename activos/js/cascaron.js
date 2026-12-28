@@ -169,12 +169,13 @@ window.EH = window.EH || {};
   /* ---------------------------------------------------------------------
      BARRA DE NAVEGACIÓN
      --------------------------------------------------------------------- */
-  /* Las etiquetas son cortas a propósito: son once y tienen que caber en una
+  /* Las etiquetas son cortas a propósito: son doce y tienen que caber en una
      fila en un portátil de 1280 px. Por debajo de 1240 la fila se pliega en un
      menú (hispano.css). Los títulos largos viven dentro de cada página. */
   var SECCIONES = [
     { k: 'naciones',   t: 'Naciones',    h: 'naciones.html' },
     { k: 'noticias',   t: 'Noticias',    h: 'noticias.html' },
+    { k: 'batallas',   t: 'Batallas',    h: 'batallas.html' },
     { k: 'pelicula',   t: 'Película',    h: 'pelicula.html' },
     { k: 'manifiesto', t: 'Manifiesto',  h: 'manifiesto.html' },
     { k: 'plan',       t: 'El Plan',     h: 'plan.html' },
@@ -271,6 +272,7 @@ window.EH = window.EH || {};
               '<li><a href="' + BASE + 'plan.html">El Gran Plan</a></li>' +
               '<li><a href="' + BASE + 'naciones.html">Las naciones</a></li>' +
               '<li><a href="' + BASE + 'noticias.html">Noticias</a></li>' +
+              '<li><a href="' + BASE + 'batallas.html">Las batallas</a></li>' +
               '<li><a href="' + BASE + 'pelicula.html">La película</a></li>' +
               '<li><a href="' + BASE + 'eeuu.html">La Hispanidad de Estados Unidos</a></li>' +
               '<li><a href="' + BASE + 'sala.html">Sala de Honor</a></li>' +

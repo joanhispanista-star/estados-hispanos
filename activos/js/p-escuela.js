@@ -79,6 +79,7 @@
             }).join('') +
           '</div>' +
           '<p class="eh-lecciones__llevas">' + EH.escapar(L.loQueTeLlevas) + '</p>' +
+          (L.batalla ? '<p><a href="batallas.html#' + L.batalla + '">Ver la película de la batalla</a></p>' : '') +
           (leida ? '' : '<button class="eh-boton eh-boton--fuerte" type="button" data-leida="' + L.orden + '">Ya la leí</button>') +
           '<p class="eh-lecciones__fuente">De dónde sale: ' + EH.escapar(L.fuenteEnLaPlataforma) + '.</p>' +
         '</div></details>';

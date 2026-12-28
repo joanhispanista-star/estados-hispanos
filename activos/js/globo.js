@@ -2690,6 +2690,14 @@ EH.globo = (function () {
       return h;
     }
 
+    /* La batalla de esa ciudad, si está contada en batallas.html. Se abre
+       aparte: del mapa no se saca a nadie. */
+    function batallaDe(f) {
+      if (!f || !f.batalla) return '';
+      return '<p><a class="eh-globo__batalla" href="' + (EH.BASE || '') + 'batallas.html#' + f.batalla + '" target="_blank" rel="noopener">' +
+        (f.batalla === 'cartagena-1741' ? 'Ver la película de la batalla' : 'La batalla de ' + f.batalla.slice(-4)) + '</a></p>';
+    }
+
     function detalleCiudad(cd) {
       var f = FICHAS_CIUDAD[clave(cd)], nac = porId[cd.pais];
       var h = '<header class="eh-globo__panel-cab">' +
@@ -2701,7 +2709,7 @@ EH.globo = (function () {
         h += '<div class="eh-globo__retrato">' + EH.retratos[f.retrato]() + '</div>';
       }
       if (f) {
-        h += '<p>' + EH.escapar(f.texto) + '</p>';
+        h += batallaDe(f) + '<p>' + EH.escapar(f.texto) + '</p>';
         if (f.fuente) h += '<p class="eh-tenue" style="font-size:.72rem">' + EH.escapar(f.fuente) + '</p>';
       } else {
         h += '<p class="eh-tenue">Todavía no hay ficha de esta ciudad. Las que ya la tienen salen con el punto celeste.</p>';
@@ -2926,7 +2934,7 @@ EH.globo = (function () {
         if (f.retrato && EH.retratos && EH.retratos[f.retrato]) {
           html += '<div class="eh-globo__retrato">' + EH.retratos[f.retrato]() + '</div>';
         }
-        html += '<p>' + EH.escapar(f.texto) + '</p>';
+        html += batallaDe(f) + '<p>' + EH.escapar(f.texto) + '</p>';
         if (f.fuente) html += '<p class="eh-tenue" style="font-size:.7rem">' + EH.escapar(f.fuente) + '</p>';
       } else {
         /* No se rellena con un párrafo genérico. Decir que todavía no hay

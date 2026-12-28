@@ -71,6 +71,7 @@
 
     if (!vivo) {
       return cabecera +
+        (f.batalla ? '<p style="margin:1.4rem 0 0"><a class="eh-boton eh-boton--fuerte" href="batallas.html#' + f.batalla + '">Ver la película de su batalla</a></p>' : '') +
         '<h3 style="margin-top:1.6rem">La escena</h3>' +
         '<p class="eh-suave">' + EH.escapar(f.gesta) + '</p>' +
 

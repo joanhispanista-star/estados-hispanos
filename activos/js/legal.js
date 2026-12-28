@@ -294,6 +294,13 @@ window.EH = window.EH || {};
           'Se borran todos vaciando los datos de navegación de este sitio, o con el botón de ' +
           'borrado de la página de tus derechos.' },
 
+        { t: 'La película de una batalla la pone YouTube', c:
+          'En la página de Batallas, la película sale de YouTube. Mientras no la toques, este ' +
+          'sitio no le avisa nada. Cuando la pones, YouTube se entera de que la viste y puede ' +
+          'guardar datos en tu navegador, como con cualquier video suyo. La pedimos en su modo ' +
+          'de privacidad, youtube-nocookie.com. Si prefieres que no se entere, no la pongas: lo ' +
+          'demás de la página se lee igual.' },
+
         { t: 'Las tipografías', c:
           'El sitio pide dos tipografías a Google Fonts. Si prefieres que tu navegador no ' +
           'contacte con ese servidor, bloquéalo: la plataforma está diseñada para verse bien ' +

@@ -456,7 +456,7 @@ main>.eh-seccion--apretada:last-child{padding-bottom:clamp(3.4rem,8vw,6rem)}
    LA PELÍCULA
    ========================================================================= */
 .eh-cine{position:relative;background:#02060f;overflow:hidden;border-radius:var(--radio);aspect-ratio:1920/804}
-.eh-cine video,.eh-cine img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02060f}
+.eh-cine video,.eh-cine iframe,.eh-cine img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#02060f}
 .eh-cine img{object-fit:cover}
 .eh-cine__play{
   position:absolute;left:clamp(.8rem,2.4vw,1.6rem);bottom:clamp(.8rem,2.4vw,1.6rem);
@@ -1360,6 +1360,10 @@ select.eh-entrada{appearance:none;-webkit-appearance:none;cursor:pointer;
 .eh-globo__retrato{margin:.5rem 0;display:flex;justify-content:center}
 .eh-globo__retrato svg{width:100%;max-width:150px;height:auto;border-radius:var(--radio-s)}
 
+/* La batalla de esa ciudad: un botón entero, que se le atine con el dedo */
+.eh-globo a.eh-globo__batalla{display:inline-flex;align-items:center;min-height:2.75rem;padding:.2rem 1.1rem;border-radius:var(--radio-s);background:var(--rojo);color:#fff;font-weight:700;text-decoration:none}
+.eh-globo a.eh-globo__batalla:hover{background:#fff;color:var(--rojo)}
+
 @media (max-width:560px){
   .eh-globo{margin-inline:-1.1rem;border-radius:0;border-inline:0}
   .eh-globo__tira{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
@@ -1416,3 +1420,127 @@ select.eh-entrada{appearance:none;-webkit-appearance:none;cursor:pointer;
 .eh-globo__noticias a{color:var(--texto);line-height:1.35;text-decoration:none}
 .eh-globo__noticias a:hover{text-decoration:underline}
 .eh-globo__noticias .eh-noticia__firma{font-size:.84rem;margin-top:.15rem}
+
+/* =========================================================================
+   BATALLAS
+   =========================================================================
+   Lo que manda es la película: arriba solo el título de la página y la fila de
+   años, y el cuadro ocupa lo que quede de la ventana sin que haya que bajar
+   para encontrar el botón. IM Fell es la letra de los títulos de la película
+   (los tipos son del siglo XVII): se usa para el nombre de la batalla y para
+   nada más.
+   LAS RAYAS: cada <i> es una raya hecha a mano, como las de la cuenta de Lezo.
+   Los :nth-child con números primos las tuercen sin que se note el patrón. */
+.eh-batallas{--fell:"IM Fell DW Pica","Alegreya",Georgia,serif;--cuadro:min(100%,1500px,calc((100vh - 262px)*2.388));padding:1.5rem 0 clamp(2rem,4vw,3.4rem)}
+.eh-batallas__cabeza,.eh-batallas__anios{width:var(--cuadro);min-width:min(100%,900px);margin-inline:auto;padding-inline:clamp(1.1rem,2vw,1.6rem)}
+.eh-batallas__cabeza{display:flex;align-items:baseline;gap:.2rem 1.6rem;flex-wrap:wrap}
+.eh-batallas__cabeza h1{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:0}
+.eh-batallas__cabeza p{margin:0;color:var(--suave)}
+.eh-batallas__anios{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:.9rem;overflow-x:auto;scrollbar-width:none}
+.eh-batallas__anios::-webkit-scrollbar{display:none}
+.eh-batallas__anios button{position:relative;display:grid;gap:.05rem;padding:.5rem .8rem .75rem 0;background:none;border:0;border-bottom:3px solid var(--linea);color:var(--tenue);font:500 .95rem/1.25 var(--sans);text-align:left;cursor:pointer;white-space:nowrap}
+.eh-batallas__anios b{font:400 clamp(1.5rem,2.3vw,2rem)/1 var(--fell);color:inherit}
+.eh-batallas__anios button:hover{color:var(--texto);border-bottom-color:var(--linea2)}
+.eh-batallas__anios button[aria-selected=true]{color:var(--texto);border-bottom-color:var(--rojo)}
+.eh-batallas__anios button:focus-visible{outline-offset:-3px}
+
+.eh-batalla__cuadro{width:var(--cuadro);min-width:min(100%,900px);margin:0 auto;border-radius:0}
+#ehBatalla:focus{outline:none}
+/* En la portada del sitio el cuadro entero lleva a la página. */
+.eh-batallas--portada{--cuadro:min(100%,1500px);padding:0}
+.eh-batallas--portada+.eh-noche{padding-top:clamp(2.6rem,6vw,4.6rem)}
+.eh-batallas--portada .eh-batalla__cuadro{display:block;color:#fff;text-decoration:none}
+.eh-batallas--portada .eh-batalla__rotulo>span,.eh-batallas--portada strong{display:block}
+.eh-batallas--portada strong{font:400 clamp(2.5rem,6.2vw,5.4rem)/.94 var(--fell);letter-spacing:-.01em;margin:.5rem 0 .6rem}
+.eh-batallas--portada .eh-cine__play{display:inline-flex!important}
+.eh-batallas--portada a:hover .eh-cine__play{background:#fff;color:var(--rojo)}
+.eh-batalla__cuadro::after{content:"";position:absolute;inset:0;background:linear-gradient(78deg,rgba(2,6,15,.86) 6%,rgba(2,6,15,.45) 38%,rgba(2,6,15,0) 64%);pointer-events:none}
+.eh-batalla__cuadro:has(video,iframe)::after,.eh-batalla__cuadro:has(.eh-batalla__fallo)::after{display:none}
+.eh-batalla__rotulo{position:absolute;z-index:1;left:clamp(1.1rem,3.4vw,3rem);right:1.1rem;bottom:clamp(1.1rem,3vw,2.5rem);color:#fff}
+.eh-batalla__rotulo h2{font:400 clamp(2.5rem,6.2vw,5.4rem)/.94 var(--fell);letter-spacing:-.01em;margin:.5rem 0 .6rem;color:#fff}
+.eh-batalla__rotulo p{margin:0}
+.eh-batalla__lugar{line-height:1.4;color:#dce6f5}
+.eh-batalla__frase{font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.35;color:#fff;max-width:34ch}
+.eh-batalla__rotulo .eh-cine__play{position:static;margin-top:1.4rem}
+.eh-batalla__fallo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;padding:1.2rem;color:#fff;text-align:center}
+.eh-batalla__fallo p{margin:0;max-width:34ch}
+.eh-batalla__cuadro video::cue{background:transparent;color:#fff;font-family:Georgia,serif;text-shadow:0 0 4px #000,0 1px 3px #000,0 0 10px rgba(0,0,0,.8)}
+/* Sin película todavía: el año llena el cuadro y se dice lo que falta. */
+.eh-batalla__cuadro--solo{background:var(--bg2)}
+.eh-batalla__cuadro--solo::after{display:none}
+.eh-batalla__anio{position:absolute;right:-.03em;bottom:-.17em;font:400 min(46vw,34rem)/.8 var(--fell);color:#123a6e;letter-spacing:-.05em;user-select:none}
+.eh-batalla__falta{margin-top:1.4rem!important;padding-top:.9rem;border-top:1px solid var(--linea2);color:var(--suave);display:inline-block}
+
+.eh-batalla__mandos{width:var(--cuadro);min-width:min(100%,900px);max-width:none;padding-inline:clamp(1.1rem,2vw,1.6rem);padding-top:1.5rem}
+.eh-dias{display:flex;justify-content:space-between;align-items:flex-end;height:58px}
+.eh-dias i{position:relative;width:2px;height:30px;background:var(--linea2);border-radius:1px;transition:background .2s;cursor:pointer}
+.eh-dias i::after{content:"";position:absolute;inset:-14px -7px -6px}
+.eh-dias i:nth-child(3n){height:33px;transform:rotate(3deg)}
+.eh-dias i:nth-child(5n){height:28px;transform:rotate(-4deg)}
+.eh-dias i:nth-child(7n){height:35px;transform:rotate(2deg) translateY(2px)}
+.eh-dias i:nth-child(11n){transform:rotate(-6deg)}
+.eh-dias i.on{background:#fff;width:3px}
+.eh-dias i[data-n]::before{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font:400 1rem/1 var(--fell);color:var(--tenue)}
+.eh-dias i[data-n="V"]::before{transform:translateX(-105%)} /* el V y el VI caen en días seguidos: en una pantalla mediana se leían «VVI» */
+.eh-dias i[data-n].on::before{color:#fff}
+.eh-dias__pie{display:flex;justify-content:space-between;gap:1rem;margin:.5rem 0 1.3rem;font-size:.9rem;color:var(--tenue)}
+@media (max-width:520px){.eh-dias__pie{flex-wrap:wrap;gap:.15rem 1rem}.eh-dias__pie span:nth-child(2){order:3;width:100%}}
+.eh-capitulos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--partes,7),minmax(0,1fr));gap:0 1.1rem}
+.eh-capitulos button{width:100%;height:100%;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n t" "c c" "f f";grid-template-rows:auto auto 1fr;gap:.15rem .6rem;padding:.8rem 0 1rem;background:none;border:0;border-top:1px solid var(--linea);color:var(--suave);font:500 1rem/1.25 var(--sans);text-align:left;cursor:pointer}
+.eh-capitulos b{grid-area:n;font:400 1.25rem/1.1 var(--fell)}
+.eh-capitulos span{grid-area:c;font-weight:700;color:var(--texto);text-wrap:balance}
+.eh-capitulos small{grid-area:f;font-size:.88rem;color:var(--tenue)}
+.eh-capitulos time{grid-area:t;font-size:.88rem;color:var(--tenue);font-variant-numeric:tabular-nums}
+.eh-capitulos button:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.eh-capitulos button.on{border-top-color:#fff;box-shadow:inset 0 2px 0 #fff}
+.eh-capitulos button.on b{color:#fff}
+.eh-batalla__antes{display:flex;gap:1rem 2rem;align-items:flex-start;justify-content:space-between;margin-top:1.1rem}
+.eh-batalla__antes p{margin:0;max-width:74ch;font-size:.95rem;line-height:1.5;color:var(--suave)}
+.eh-batalla__antes .eh-boton{flex-shrink:0}
+.eh-batalla__antes .eh-boton[hidden]{display:none}
+
+.eh-pasos-batalla{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;gap:clamp(2.2rem,4.5vw,3.6rem)}
+.eh-pasos-batalla li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.2rem clamp(1.4rem,3.4vw,3rem);align-items:center}
+.eh-pasos-batalla img{width:100%;border-radius:var(--radio-s)}
+.eh-pasos-batalla h3{font-size:clamp(1.35rem,2.3vw,1.8rem);margin:0 0 .5rem}
+.eh-pasos-batalla p{margin:0;color:var(--suave)}
+.eh-pasos-batalla .eh-batalla__fecha{color:var(--realce);font-weight:600;margin-bottom:.25rem}
+
+.eh-batalla__union{display:block;width:100%;height:auto;margin:1.4rem 0 0;border-radius:var(--radio-s)}
+.eh-cientos{margin:1.8rem 0 2.6rem}
+.eh-cientos__fila{margin-bottom:1.5rem}
+.eh-cientos__fila h3{margin:0 0 .7rem}
+.eh-cientos__rayas{display:flex;flex-wrap:wrap;gap:9px 5.6px}
+.eh-cientos__rayas i{width:2.4px;height:23px;border-radius:1px;background:var(--realce3)}
+.eh-cientos__rayas i:nth-child(3n){transform:rotate(4deg)}
+.eh-cientos__rayas i:nth-child(5n){transform:rotate(-5deg);height:21px}
+.eh-cientos__rayas i:nth-child(7n){transform:translateY(2px) rotate(2deg)}
+.eh-cientos__fila--nuestra i{background:var(--rojo)}
+
+.eh-dos--batalla h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin-bottom:1rem}
+.eh-batalla__puntos{list-style:none;margin:0;padding:0;border-top:2px solid var(--texto)}
+.eh-batalla__puntos li{padding:.85rem 0;border-bottom:1px solid var(--linea);color:var(--suave)}
+.eh-batalla__cuenta{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1rem clamp(1.4rem,4vw,3.4rem)}
+.eh-batalla__cuenta p{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.35;color:var(--texto);max-width:44ch;text-wrap:pretty}
+.eh-batalla__cuenta .eh-batalla__sigue{font:600 1rem/1.4 var(--sans);margin-top:1.6rem}
+.eh-batalla__fuentes{margin:.6rem 0 0;padding:0;list-style:none;columns:2 340px;column-gap:3rem}
+.eh-batalla__fuentes li{break-inside:avoid;padding:.4rem 0;line-height:1.4}
+
+@media (max-width:760px){
+  .eh-batallas{--cuadro:100%}
+  .eh-batallas:not(.eh-batallas--portada){padding-top:1.1rem}
+  .eh-batallas__anios{grid-auto-columns:minmax(6.4rem,auto);padding-right:0}
+  .eh-batalla__cuadro{aspect-ratio:auto;min-height:min(74vh,33rem)}
+  .eh-batalla__cuadro img{object-position:72% 50%}
+  .eh-batalla__cuadro::after{background:linear-gradient(0deg,rgba(2,6,15,.92) 12%,rgba(2,6,15,.5) 52%,rgba(2,6,15,0) 88%)}
+  .eh-batalla__cuadro:has(video,iframe){min-height:0;aspect-ratio:4/3}
+  .eh-batalla__anio{right:auto;left:-.03em;bottom:auto;top:.02em;font-size:52vw}
+  .eh-dias i,.eh-dias i.on{width:1.5px}
+  .eh-dias i[data-n]::before{display:none}
+  .eh-dias{height:38px}
+  .eh-dias__pie span:nth-child(2){text-align:center}
+  .eh-capitulos{grid-template-columns:1fr}
+  .eh-capitulos button{grid-template-columns:2.4rem 1fr auto;grid-template-areas:"n c t" "n f f";grid-template-rows:auto auto;align-items:baseline;padding:.75rem 0}
+  .eh-batalla__antes{flex-direction:column}
+  .eh-pasos-batalla li,.eh-batalla__cuenta{grid-template-columns:1fr}
+}

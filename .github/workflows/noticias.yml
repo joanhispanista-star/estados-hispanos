@@ -44,6 +44,12 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Solo las dos carpetas que lee el robot. Sin esto bajaría el repositorio
+          # entero, con la película de las batallas adentro, cada tres horas.
+          sparse-checkout: |
+            herramientas/noticias
+            activos/js
 
       - name: Recoger los titulares
         run: |
