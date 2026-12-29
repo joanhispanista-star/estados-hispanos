@@ -50,7 +50,8 @@ window.EH = window.EH || {};
   var celular = Math.min(screen.width, screen.height) < 600 || !!(navigator.connection && navigator.connection.saveData);
   var chica = celular || !document.createElement('video').canPlayType('video/mp4; codecs="av01.0.08M.10, mp4a.40.2"');
 
-  function minutos(s) { return Math.round(s / 60); }
+  /* Los minutos cumplidos, sin redondear: YouTube escribe 31:38 al lado, y «32 minutos» parecería otro video. */
+  function minutos(s) { return Math.floor(s / 60); }
   function reloj(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function total(b) { return b.pelicula.partes.reduce(function (a, p) { return a + p.dura; }, 0); }
   /* En qué segundo de la película entera empieza cada parte. Hacia arriba: si cae medio segundo antes, se ve el final de la anterior. */

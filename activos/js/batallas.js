@@ -34,16 +34,16 @@ EH.BATALLAS = [
     cuando: 'Del 15 de marzo al 20 de mayo de 1741',
     frase: 'Treinta y seis navíos de guerra contra seis.',
     pelicula: {
-      youtube: 'IeFt45zvB4M',
+      youtube: 'l1gGjU26sSc',
       carpeta: 'activos/video/batallas/cartagena-1741/', mb: 488, mbLiviana: 144,
       portada: 'Un hombre de tricornio, de espaldas, mira desde la muralla cómo arde un cerro en la madrugada',
       partes: [
-        { n: 'I', titulo: 'Las velas', cuando: '15 de marzo', dias: 5, archivo: 'parte-1', liviana: 'liviana-1', dura: 324.6 },
+        { n: 'I', titulo: 'Las velas', cuando: '15 de marzo', dias: 5, archivo: 'parte-1', liviana: 'liviana-1', dura: 409.3 },
         { n: 'II', titulo: 'La puerta', cuando: '20 de marzo', dias: 17, archivo: 'parte-2', liviana: 'liviana-2', dura: 385.5 },
         { n: 'III', titulo: 'Las medallas', cuando: '6 de abril', dias: 11, archivo: 'parte-3', liviana: 'liviana-3', dura: 186.2 },
-        { n: 'IV', titulo: 'El cerro', cuando: '17 de abril', dias: 3, archivo: 'parte-4', liviana: 'liviana-4', dura: 206.2 },
+        { n: 'IV', titulo: 'El cerro', cuando: '17 de abril', dias: 3, archivo: 'parte-4', liviana: 'liviana-4', dura: 206.1 },
         { n: 'V', titulo: 'La noche de las escaleras', cuando: '20 de abril', dias: 1, archivo: 'parte-5', liviana: 'liviana-5', dura: 348.5 },
-        { n: 'VI', titulo: 'La fiebre', cuando: 'hasta el 20 de mayo', dias: 30, archivo: 'parte-6', liviana: 'liviana-6', dura: 193.4 },
+        { n: 'VI', titulo: 'La fiebre', cuando: 'hasta el 20 de mayo', dias: 30, archivo: 'parte-6', liviana: 'liviana-6', dura: 193.6 },
         { n: 'VII', titulo: 'Sin tumba', cuando: 'después', dias: 0, archivo: 'parte-7', liviana: 'liviana-7', dura: 168.4 }
       ]
     },
@@ -73,14 +73,15 @@ EH.BATALLAS = [
       'La espía de Jamaica, el «negro baqueano» que Lezo pidió en su diario y los veinte cañones escondidos en el monte.',
       'Las medallas que se acuñaron en Inglaterra por una victoria que no hubo.',
       'Las escaleras cortas, los que las soltaron para coger un fusil y los sesenta y cuatro heridos ingleses que entraron en hombros al hospital de la ciudad.',
-      'La carne de tortuga que el general pidió para sus enfermos y el almirante le negó.'
+      'La carne de tortuga que el general pidió para sus enfermos y el almirante le negó.',
+      'Las fechas del mapa del comienzo, de 711 a 1741. La línea entre los dos colores es aproximada: la frontera de verdad iba y venía.'
     ],
     cine: [
       'Tomasa, su papá, Domingo y el flechero son inventados. De gente como ellos los papeles casi nunca guardaron el nombre.',
       'Las conversaciones.',
       'Que los flecheros atacaran la columna por el lado: los papeles dicen que estaban, no dónde.',
       'Que Lezo estuviera esa noche en San Lázaro es tradición. Los diarios no lo ponen ahí.',
-      'De él no quedó un retrato hecho en vida. Por eso en la película no se le ve la cara.'
+      'La cara de Lezo: no quedó un retrato suyo hecho en vida. Lo del ojo, la pierna y el brazo sí es historia.'
     ],
     cuenta: [
       'De los que venían en la flota murieron entre 9.500 y 11.500, casi todos de fiebre. De los 3.600 que trajeron de las trece colonias volvieron unos 300.',
@@ -95,6 +96,8 @@ EH.BATALLAS = [
       ['«A Journal of the Expedition to Carthagena», 1744', 'https://www.gutenberg.org/ebooks/37276'],
       ['Las cifras de muertos, con sus autores', 'https://en.wikipedia.org/wiki/Battle_of_Cartagena_de_Indias'],
       ['La medalla de Vernon con «Don Blass» de rodillas, en el museo de Greenwich', 'https://www.rmg.co.uk/collections/objects/rmgc-object-38479'],
+      ['El diario del primer viaje de Colón, en el resumen de Las Casas', 'https://es.wikisource.org/wiki/Diario_de_a_bordo_del_primer_viaje_de_Crist%C3%B3bal_Col%C3%B3n:_texto_completo'],
+      ['Al-Ándalus, de la llegada en 711 a Granada en 1492', 'https://es.wikipedia.org/wiki/Reconquista'],
       ['El fin de la esclavitud en Colombia', 'https://es.wikipedia.org/wiki/Esclavitud_en_Colombia']
     ]
   },
