@@ -1,0 +1,3 @@
+Instantánea de las noticias de Los Estados Hispanos.
+La escribe un robot cada tres horas (.github/workflows/noticias.yml en main).
+No se edita a mano: esta rama tiene un solo commit y se pisa en cada pasada.
